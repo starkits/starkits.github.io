@@ -1,0 +1,983 @@
+---
+import catalog from '../../public/catalog.json';
+import ecosystem from '../../public/ecosystem.json';
+
+const coreById = Object.fromEntries(ecosystem.nodes.map((n) => [n.id, n]));
+const coreTop = [coreById['starcli']];
+const coreMiddle = [
+  coreById['starbox'],
+  {
+    id: 'starpkg',
+    layer: 'L3',
+    name: 'starpkg/*',
+    version: `base ${coreById['base'].version} · ${catalog.counts.starpkg_published} modules`,
+    go_floor: '1.19–1.25.8',
+    status: 'published',
+    url: 'https://github.com/starpkg',
+    role: 'Independent domain modules layered on starlet & starpkg/base (sqlite, web, llm, email, cmd, gum, yaml, toml, liquid, markdown, qrcode, totp, cache, emoji).',
+  },
+];
+const coreChain = [coreById['starlet'], coreById['starlight'], coreById['starlark-go']];
+
+const principles = [
+  {
+    title: 'Honest by construction',
+    sub: 'No silent corruption',
+    body: 'Either do the right thing or return a clear error. Checked numeric narrowing, deterministic map iteration, lossless serial round-trips, and explicit capability denials.',
+  },
+  {
+    title: 'Hardened host boundary',
+    sub: 'Default-deny capabilities',
+    body: 'Four module sets (Empty / Safe / Network / Full), host-only immutable security options, per-run step & print byte caps, and argv-only disabled-by-default command execution.',
+  },
+  {
+    title: 'Zero-dep core, opt-in domain ring',
+    sub: 'ADR-016 dependency gate',
+    body: 'L1/L2 stay Go 1.19 and stdlib-only. Third-party Go libraries live in independent starpkg/* modules so consumers only pay for the capabilities they import.',
+  },
+  {
+    title: 'AI-native first-class docs',
+    sub: 'Human + model parity',
+    body: 'Generated directly from published release tags: llms.txt, llms-full.txt, catalog.json, ecosystem.json, and selective per-module SKILL.md export.',
+  },
+];
+
+const cliSnippet = `# macOS & Linux (Homebrew)
+brew install 1set/tap/starcli
+starcli --version
+starcli -c 'load("regex", "findall"); print(findall(r"\\d+", "v0.2.5"))'
+
+# Run with strict Safe capabilities (no network, no filesystem, no cmd)
+starcli --caps safe script.star`;
+
+const goSnippet = `package main
+
+import (
+    "fmt"
+    "log"
+
+    "github.com/1set/starbox"
+)
+
+func main() {
+    box := starbox.New("demo")
+    box.SetModuleSet(starbox.SafeModuleSet) // 15 pure/safe builtins, no net/fs
+    box.SetMaxExecutionSteps(50_000)
+
+    out, err := box.Run(\`
+load("go_idiomatic", "eval")
+result = eval("price * qty", vars={"price": 12, "qty": 3})
+\`)
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(out["result"]) // 36
+}`;
+
+const catalogPayload = JSON.stringify(catalog).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starkits — Embed Starlark in Go, honest by construction</title>
+  <meta name="description" content="Layered, capability-gated Starlark-in-Go ecosystem: starlight, starlet, starpkg, starbox, and starcli — with machine-readable docs for humans and AI agents." />
+  <link rel="icon" href="/starkits-icon.svg" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <img src="/starkits-icon.svg" width="30" height="30" alt="Starkits" />
+        <span>Starkits</span>
+        <span class="ver-pill">starcli {coreById['starcli'].version}</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#stack">Architecture</a>
+        <a href="#catalog">Modules ({catalog.counts.total_modules})</a>
+        <a href="#ai-layer">AI / llms.txt</a>
+        <a href="#principles">Principles</a>
+        <a href="https://github.com/1set/starcli" target="_blank" rel="noreferrer" class="gh-link">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="meta-strip">
+          <span>Snapshot {catalog.generated_date}</span>
+          <span>·</span>
+          <span>Interpreter pinned <code>ffb3f39</code></span>
+          <span>·</span>
+          <span>Core Go 1.19+</span>
+          <span>·</span>
+          <span>{catalog.counts.starlet_builtins} builtins + {catalog.counts.starpkg_published} published domain packages</span>
+        </div>
+
+        <h1>Embed Starlark in Go —<br />layered, capability-gated, <span class="accent">honest by construction.</span></h1>
+        <p class="lede">
+          Starkits unifies the <code>1set/star*</code> and <code>starpkg/*</code> ecosystem for Go teams running
+          controlled, host-audited, or AI-generated Starlark scripts — with deterministic stdlib modules,
+          explicit capability boundaries, and machine-readable documentation built straight from release tags.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#catalog">Browse Modules &amp; Export Context</a>
+          <a class="btn" href="/llms-full.txt">Read llms-full.txt</a>
+          <a class="btn" href="/catalog.json">catalog.json</a>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="code-card">
+            <div class="code-head">
+              <span>Quickstart · StarCLI ({coreById['starcli'].version})</span>
+              <a href={coreById['starcli'].release_url} target="_blank" rel="noreferrer">Release notes</a>
+            </div>
+            <pre><code>{cliSnippet}</code></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-head">
+              <span>Embed in Go · StarBox ({coreById['starbox'].version})</span>
+              <a href={coreById['starbox'].release_url} target="_blank" rel="noreferrer">Release notes</a>
+            </div>
+            <pre><code>{goSnippet}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>L0–L5 Architecture DAG</h2>
+          <p>
+            Dependencies point strictly toward the core chain (<code>L0 → L1 → L2</code>). At the product layer,
+            <code>starcli</code> aggregates both <code>starbox</code> and <code>starpkg/*</code>, while <code>starbox</code>
+            gates capabilities on the host side without bundling domain dependencies.
+          </p>
+        </div>
+
+        <div class="dag" aria-label="Starkits dependency graph">
+          <div class="dag-row single">
+            {coreTop.map((n) => (
+              <a class="node" href={n.release_url || n.url} target="_blank" rel="noreferrer">
+                <span class="layer-tag">{n.layer}</span>
+                <div class="node-body">
+                  <div class="node-title">
+                    <strong>{n.name}</strong>
+                    <span class="chip ok">{n.version}</span>
+                    <span class="chip">Go {n.go_floor}+</span>
+                  </div>
+                  <p>{n.role}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <div class="dag-edges split">
+            <span>starcli → starbox ({coreById['starbox'].version})</span>
+            <span>starcli → starpkg/* (14 published tags)</span>
+          </div>
+
+          <div class="dag-row twin">
+            {coreMiddle.map((n) => (
+              <a class="node" href={n.release_url || n.url} target="_blank" rel="noreferrer">
+                <span class="layer-tag">{n.layer}</span>
+                <div class="node-body">
+                  <div class="node-title">
+                    <strong>{n.name}</strong>
+                    <span class="chip ok">{n.version}</span>
+                    <span class="chip">Go {n.go_floor}</span>
+                  </div>
+                  <p>{n.role}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <div class="dag-edges cross">
+            <span>host capability gating: starbox wraps &amp; constrains starpkg/* side effects</span>
+          </div>
+          <div class="dag-edges split">
+            <span>starbox → starlet ({coreById['starlet'].version})</span>
+            <span>starpkg/* → starlet + starpkg/base ({coreById['base'].version})</span>
+          </div>
+
+          {coreChain.map((n) => (
+            <div class="dag-row single">
+              <a class="node" href={n.release_url || n.url} target="_blank" rel="noreferrer">
+                <span class="layer-tag">{n.layer}</span>
+                <div class="node-body">
+                  <div class="node-title">
+                    <strong>{n.name}</strong>
+                    <span class="chip ok">{n.version}</span>
+                    <span class="chip">Go {n.go_floor}+</span>
+                  </div>
+                  <p>{n.role}</p>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <p class="boundary-note">
+          <strong>Current trust boundary:</strong> In-process execution targets host-controlled, audited scripts.
+          Arbitrary untrusted source requires external process isolation (see opt-in <code>starbox/worker</code> PR #39).
+          Data derived from <a href="/ecosystem.json"><code>ecosystem.json</code></a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Module Directory &amp; Selective Assembly Exporter</h2>
+          <p>
+            Filter by layer or host capability, tick only the modules your host exposes, and export a trimmed
+            <code>llms.txt</code> handbook, pinned <code>go get</code> + Go wiring snippet, or installable <code>SKILL.md</code>.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <input id="mod-search" type="search" placeholder="Search modules, functions, or descriptions..." aria-label="Search modules" />
+          <div class="filter-group" role="group" aria-label="Layer filter">
+            <button class="fbtn active" data-layer="all">All ({catalog.counts.total_modules})</button>
+            <button class="fbtn" data-layer="L2">L2 starlet ({catalog.counts.starlet_builtins})</button>
+            <button class="fbtn" data-layer="L3">L3 starpkg ({catalog.counts.starpkg_published + catalog.counts.starpkg_beta})</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Capability filter">
+            <button class="cbtn active" data-cap="all">Any cap</button>
+            <button class="cbtn" data-cap="pure">pure</button>
+            <button class="cbtn" data-cap="log">log</button>
+            <button class="cbtn" data-cap="process">process</button>
+            <button class="cbtn" data-cap="filesystem">filesystem</button>
+            <button class="cbtn" data-cap="network">network</button>
+          </div>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">Presets:</span>
+          <button class="pbtn" data-preset="safe">StarBox Safe Set (15)</button>
+          <button class="pbtn" data-preset="network">StarBox Network Set (18)</button>
+          <button class="pbtn" data-preset="pure-all">All Pure (starlet + starpkg)</button>
+          <button class="pbtn" data-preset="published">All Published (34)</button>
+          <button class="pbtn" data-preset="clear">Clear selection</button>
+          <span class="sel-count" id="sel-count">0 selected</span>
+        </div>
+
+        <div class="catalog-layout">
+          <div class="mod-grid" id="mod-grid">
+            {catalog.modules.map((m) => (
+              <label
+                class={`mod-card ${m.status !== 'published' ? 'non-pub' : ''}`}
+                data-id={m.id}
+                data-layer={m.layer}
+                data-caps={m.capabilities.join(',')}
+                data-status={m.status}
+                data-search={`${m.name} ${m.summary} ${m.functions.map((f) => f.signature).join(' ')}`.toLowerCase()}
+              >
+                <div class="mod-top">
+                  <input type="checkbox" class="mod-check" value={m.id} />
+                  <span class="mod-name">{m.name}</span>
+                  <span class="chip">{m.layer}</span>
+                  <span class={`chip ${m.status === 'published' ? 'ok' : 'warn'}`}>{m.version}</span>
+                </div>
+                <p class="mod-sum">{m.summary}</p>
+                <div class="mod-foot">
+                  <div class="cap-row">
+                    {m.capabilities.map((c) => (
+                      <span class={`cap cap-${c}`}>{c}</span>
+                    ))}
+                  </div>
+                  <div class="mod-meta">
+                    <span>Go {m.go_floor}+</span>
+                    <span>·</span>
+                    <span>{m.functions.length} fns</span>
+                    <span>·</span>
+                    <a href={m.docs_url} target="_blank" rel="noreferrer" onclick="event.stopPropagation()">Docs</a>
+                  </div>
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <aside class="exporter" aria-label="Selective context exporter">
+            <div class="exp-head">
+              <h3>Selective Export</h3>
+              <div class="exp-tabs">
+                <button class="etab active" data-tab="llms">llms.txt / MD</button>
+                <button class="etab" data-tab="go">go get + Go</button>
+                <button class="etab" data-tab="skill">SKILL.md</button>
+              </div>
+            </div>
+            <p class="exp-hint" id="exp-hint">
+              Select one or more modules on the left to build a tailored context bundle.
+            </p>
+            <textarea id="exp-out" readonly spellcheck="false" rows="20"></textarea>
+            <div class="exp-actions">
+              <button class="btn primary" id="btn-copy">Copy output</button>
+              <button class="btn" id="btn-download">Download file</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="archived-box">
+          <strong>Non-default / Archived repositories:</strong>
+          {catalog.archived_repos.map((a, i) => (
+            <span>
+              <code>{a.repo}</code> ({a.status}: {a.note}){i < catalog.archived_repos.length - 1 ? ' · ' : ''}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-layer" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>AI-Readable Layer (Offline &amp; Deterministic)</h2>
+          <p>
+            Every file below is auto-generated from published release tags and scanned against the DOC-01 open-source boundary.
+          </p>
+        </div>
+        <div class="artifact-grid">
+          <a class="artifact-card" href="/llms.txt">
+            <div class="art-name">/llms.txt</div>
+            <p>Concise ecosystem index (llmstxt.org format) listing L1–L5 versions, all 21 builtins, and 14 published domain packages.</p>
+          </a>
+          <a class="artifact-card" href="/llms-full.txt">
+            <div class="art-name">/llms-full.txt</div>
+            <p>Complete offline Starlark scripting reference ("This is NOT Python", StarBox host guide, capabilities, and auto-generated signature index).</p>
+          </a>
+          <a class="artifact-card" href="/catalog.json">
+            <div class="art-name">/catalog.json</div>
+            <p>Machine-readable JSON catalog of {catalog.counts.total_modules} modules and {catalog.counts.total_functions_indexed} indexed functions with capabilities, Go floors, and examples.</p>
+          </a>
+          <a class="artifact-card" href="/ecosystem.json">
+            <div class="art-name">/ecosystem.json</div>
+            <p>Verified L0–L5 dependency graph extracted directly from published <code>go.mod</code> manifests.</p>
+          </a>
+          <a class="artifact-card" href="/skills/index.json">
+            <div class="art-name">/skills/index.json</div>
+            <p>Per-module Skill registry metadata for generating focused Claude Code / Cursor / Antigravity agent skills.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Engineering Principles</h2>
+          <p>Grounded in the ecosystem standard and enforced across CI, reviews, and release verification.</p>
+        </div>
+        <div class="principles-grid">
+          {principles.map((p) => (
+            <div class="pcard">
+              <div class="psub">{p.sub}</div>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="foot-left">
+        <img src="/starkits-icon.svg" width="20" height="20" alt="" />
+        <span>Starkits · Layered Starlark-in-Go Ecosystem · Snapshot {catalog.generated_date}</span>
+      </div>
+      <div class="foot-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/catalog.json">catalog.json</a>
+        <a href="/ecosystem.json">ecosystem.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script id="catalog-data" type="application/json" set:html={catalogPayload}></script>
+  <script is:inline>
+    (() => {
+      const catalog = JSON.parse(document.getElementById('catalog-data').textContent);
+      const byId = Object.fromEntries(catalog.modules.map((m) => [m.id, m]));
+
+      let activeLayer = 'all';
+      let activeCap = 'all';
+      let activeTab = 'llms';
+      let query = '';
+      const selected = new Set(['starlet/json', 'starlet/regex', 'starlet/go_idiomatic']);
+
+      const cards = Array.from(document.querySelectorAll('.mod-card'));
+      const checks = Array.from(document.querySelectorAll('.mod-check'));
+      const selCount = document.getElementById('sel-count');
+      const expOut = document.getElementById('exp-out');
+      const expHint = document.getElementById('exp-hint');
+      const btnCopy = document.getElementById('btn-copy');
+      const btnDownload = document.getElementById('btn-download');
+
+      function applyFilters() {
+        for (const card of cards) {
+          const layer = card.dataset.layer;
+          const caps = (card.dataset.caps || '').split(',');
+          const hay = card.dataset.search || '';
+          const okLayer = activeLayer === 'all' || layer === activeLayer;
+          const okCap = activeCap === 'all' || caps.includes(activeCap);
+          const okQ = !query || hay.includes(query);
+          card.style.display = okLayer && okCap && okQ ? '' : 'none';
+        }
+      }
+
+      function syncCheckboxes() {
+        for (const cb of checks) {
+          cb.checked = selected.has(cb.value);
+          cb.closest('.mod-card').classList.toggle('checked', cb.checked);
+        }
+        selCount.textContent = `${selected.size} selected`;
+        renderExport();
+      }
+
+      function selectedMods() {
+        return catalog.modules.filter((m) => selected.has(m.id));
+      }
+
+      function buildLLMs(mods) {
+        const lines = [
+          '# Starkits Selected Context',
+          '',
+          `> Generated from Starkits catalog (${catalog.generated_date}) · Interpreter: go.starlark.net@${catalog.interpreter_pin}`,
+          '',
+          'Starlark rules: use `load("mod", "name")` (no `import`), `fail()` (no `try`/`except`), loops (no recursion), `== None` (no `is`), `"%s" % x` (no f-strings).',
+          '',
+        ];
+        for (const m of mods) {
+          lines.push(`## \`${m.name}\` (${m.layer} · ${m.repo}@${m.version} · caps: ${m.capabilities.join(', ')})`);
+          lines.push('');
+          lines.push(m.summary);
+          lines.push('');
+          if (m.functions && m.functions.length) {
+            lines.push('Functions:');
+            for (const f of m.functions.slice(0, 20)) {
+              lines.push(`- \`${f.signature}\`: ${f.description}`);
+            }
+            if (m.functions.length > 20) {
+              lines.push(`- ... (${m.functions.length - 20} more in ${m.docs_url})`);
+            }
+            lines.push('');
+          }
+          if (m.config_keys && m.config_keys.length) {
+            lines.push(`Config keys: ${m.config_keys.map((k) => '`' + k + '`').join(', ')}`);
+            lines.push('');
+          }
+          if (m.example) {
+            lines.push('```python');
+            lines.push(m.example);
+            lines.push('```');
+            lines.push('');
+          }
+        }
+        return lines.join('\n');
+      }
+
+      function buildGo(mods) {
+        const builtins = mods.filter((m) => m.kind === 'builtin');
+        const pkgs = mods.filter((m) => m.kind === 'starpkg');
+        const goGets = [
+          `go get github.com/1set/starbox@${catalog.ecosystem_versions.starbox}`,
+          ...pkgs.filter((p) => p.status === 'published').map((p) => `go get ${p.import_path}@${p.version}`),
+        ];
+        const imports = [
+          '\t"log"',
+          '',
+          '\t"github.com/1set/starbox"',
+          ...pkgs.map((p) => `\t"${p.import_path}"`),
+        ];
+        const wiring = [];
+        if (builtins.length) {
+          wiring.push(`\tbox.AddNamedModules(${builtins.map((b) => JSON.stringify(b.load_name)).join(', ')})`);
+        }
+        for (const p of pkgs) {
+          wiring.push(`\tbox.AddModuleLoader(${JSON.stringify(p.load_name)}, ${p.name}.NewModule().LoadModule())`);
+        }
+        return [
+          '# 1. Install pinned Go modules',
+          ...goGets,
+          '',
+          '// 2. Minimal Go host wiring (EmptyModuleSet + explicit opt-in)',
+          'package main',
+          '',
+          'import (',
+          ...imports,
+          ')',
+          '',
+          'func main() {',
+          '\tbox := starbox.New("app")',
+          '\tbox.SetModuleSet(starbox.EmptyModuleSet)',
+          '\tbox.SetMaxExecutionSteps(100_000)',
+          ...wiring,
+          '\tif _, err := box.Run(`print("ready")`); err != nil {',
+          '\t\tlog.Fatal(err)',
+          '\t}',
+          '}',
+          '',
+        ].join('\n');
+      }
+
+      function buildSkill(mods) {
+        const names = mods.map((m) => m.name);
+        const caps = Array.from(new Set(mods.flatMap((m) => m.capabilities))).sort();
+        return [
+          '---',
+          `name: starkits-custom-${mods.length}-modules`,
+          `description: Write and review Starlark scripts for a Starkits host exposing ${names.join(', ')}.`,
+          '---',
+          '',
+          '# Starkits Host Skill',
+          '',
+          `- Allowed modules (${mods.length}): ${names.map((n) => '`' + n + '`').join(', ')}`,
+          `- Combined capabilities: ${caps.join(', ') || 'none'}`,
+          `- Snapshot: ${catalog.generated_date} (starlet ${catalog.ecosystem_versions.starlet}, starbox ${catalog.ecosystem_versions.starbox})`,
+          '',
+          '## Hard Starlark Rules',
+          '- Use `load("module", "name")` — `import` is a syntax error.',
+          '- No `try`/`except`, no classes, no recursion, no f-strings, no `is`/`is not`, no `**`.',
+          '- Prefer `try_*` variants where provided to handle fallible operations cleanly.',
+          '- Only load modules listed below; any other module is withheld by the host policy.',
+          '',
+          buildLLMs(mods),
+        ].join('\n');
+      }
+
+      function renderExport() {
+        const mods = selectedMods();
+        if (!mods.length) {
+          expHint.textContent = 'Select one or more modules on the left to build a tailored context bundle.';
+          expOut.value = '';
+          return;
+        }
+        const caps = Array.from(new Set(mods.flatMap((m) => m.capabilities))).sort();
+        expHint.textContent = `${mods.length} module(s) · capabilities: ${caps.join(', ')}`;
+        if (activeTab === 'llms') expOut.value = buildLLMs(mods);
+        else if (activeTab === 'go') expOut.value = buildGo(mods);
+        else expOut.value = buildSkill(mods);
+      }
+
+      document.getElementById('mod-search').addEventListener('input', (e) => {
+        query = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+
+      document.querySelectorAll('.fbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.fbtn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeLayer = btn.dataset.layer;
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.cbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cbtn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCap = btn.dataset.cap;
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.pbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.preset;
+          selected.clear();
+          if (p === 'safe') {
+            catalog.modules.filter((m) => (m.starbox_sets || []).includes('Safe')).forEach((m) => selected.add(m.id));
+          } else if (p === 'network') {
+            catalog.modules.filter((m) => (m.starbox_sets || []).includes('Network')).forEach((m) => selected.add(m.id));
+          } else if (p === 'pure-all') {
+            catalog.modules.filter((m) => m.status === 'published' && m.capabilities.length === 1 && m.capabilities[0] === 'pure').forEach((m) => selected.add(m.id));
+          } else if (p === 'published') {
+            catalog.modules.filter((m) => m.status === 'published').forEach((m) => selected.add(m.id));
+          }
+          syncCheckboxes();
+        });
+      });
+
+      checks.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selected.add(cb.value);
+          else selected.delete(cb.value);
+          syncCheckboxes();
+        });
+      });
+
+      document.querySelectorAll('.etab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.etab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeTab = tab.dataset.tab;
+          renderExport();
+        });
+      });
+
+      btnCopy.addEventListener('click', async () => {
+        if (!expOut.value) return;
+        try {
+          await navigator.clipboard.writeText(expOut.value);
+          btnCopy.textContent = 'Copied';
+          setTimeout(() => (btnCopy.textContent = 'Copy output'), 1400);
+        } catch {
+          expOut.select();
+          document.execCommand('copy');
+        }
+      });
+
+      btnDownload.addEventListener('click', () => {
+        if (!expOut.value) return;
+        const fname = activeTab === 'llms' ? 'starkits-llms.txt' : activeTab === 'go' ? 'starkits-host.go.txt' : 'SKILL.md';
+        const blob = new Blob([expOut.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      applyFilters();
+      syncCheckboxes();
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface2: #171f30;
+      --border: #232e44;
+      --border-strong: #334361;
+      --text: #e6edf7;
+      --muted: #98a6be;
+      --faint: #6c7a94;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --danger: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    code { font-family: var(--mono); font-size: 0.9em; color: #c7e6ff; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+    .ver-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+    nav .gh-link { color: var(--accent); font-weight: 600; }
+
+    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.4vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      max-width: 820px;
+    }
+    .accent { color: var(--accent); }
+    .lede { font-size: 16.5px; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #05131f; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); }
+
+    .quickstart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .code-head a { color: var(--accent); }
+    .code-card pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #d6e6fa;
+    }
+
+    .section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.01em; }
+    .sec-head p { margin: 0; color: var(--muted); max-width: 780px; font-size: 14.5px; }
+
+    .dag { display: flex; flex-direction: column; gap: 10px; }
+    .dag-row { display: grid; gap: 12px; }
+    .dag-row.single { grid-template-columns: 1fr; }
+    .dag-row.twin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .node {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.15s;
+    }
+    .node:hover { border-color: var(--accent); }
+    .layer-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
+    }
+    .node-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .node-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip.ok { color: var(--ok); background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.25); }
+    .chip.warn { color: var(--warn); background: var(--warn-soft); border-color: rgba(251, 191, 36, 0.25); }
+    .dag-edges {
+      display: grid;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--faint);
+      text-align: center;
+      padding: 2px 0;
+    }
+    .dag-edges.split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dag-edges.cross { grid-template-columns: 1fr; color: var(--accent); }
+    .boundary-note { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+    .boundary-note a { color: var(--accent); text-decoration: underline; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    #mod-search {
+      flex: 1 1 240px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fbtn, .cbtn, .pbtn, .etab {
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .fbtn.active, .cbtn.active, .etab.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+    }
+    .preset-label { color: var(--faint); }
+    .sel-count { margin-left: auto; font-family: var(--mono); color: var(--ok); font-weight: 600; }
+
+    .catalog-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+    .mod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mod-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.12s;
+    }
+    .mod-card:hover { border-color: var(--border-strong); }
+    .mod-card.checked { border-color: var(--accent); background: #142034; }
+    .mod-card.non-pub { opacity: 0.78; }
+    .mod-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .mod-name { font-family: var(--mono); font-weight: 700; font-size: 14px; }
+    .mod-sum { margin: 0; font-size: 12.5px; color: var(--muted); flex: 1; }
+    .mod-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cap-row { display: flex; gap: 4px; flex-wrap: wrap; }
+    .cap {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .cap-pure { color: var(--ok); border-color: rgba(52, 211, 153, 0.3); }
+    .cap-network, .cap-filesystem { color: var(--warn); border-color: rgba(251, 191, 36, 0.35); }
+    .cap-process { color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+    .mod-meta { display: flex; gap: 5px; font-size: 11.5px; color: var(--faint); font-family: var(--mono); }
+    .mod-meta a { color: var(--accent); }
+
+    .exporter {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .exp-head h3 { margin: 0; font-size: 15.5px; }
+    .exp-tabs { display: flex; gap: 5px; }
+    .exp-hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+    #exp-out {
+      width: 100%;
+      background: #0a0f18;
+      color: #d6e6fa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .exp-actions { display: flex; gap: 8px; }
+    .archived-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .artifact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .artifact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      transition: border-color 0.15s;
+    }
+    .artifact-card:hover { border-color: var(--accent); }
+    .art-name { font-family: var(--mono); font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .artifact-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .principles-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .pcard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .psub { font-family: var(--mono); font-size: 11.5px; color: var(--accent); margin-bottom: 4px; }
+    .pcard h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .pcard p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .footer { padding: 26px 0; color: var(--faint); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .foot-left { display: flex; align-items: center; gap: 8px; }
+    .foot-links { display: flex; gap: 14px; font-family: var(--mono); font-size: 12px; }
+    .foot-links a:hover { color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .quickstart-grid, .catalog-layout, .principles-grid { grid-template-columns: 1fr; }
+      .exporter { position: static; }
+    }
+    @media (max-width: 680px) {
+      .dag-row.twin, .dag-edges.split, .mod-grid { grid-template-columns: 1fr; }
+      nav a:not(.gh-link) { display: none; }
+    }
+  </style>
+</body>
+</html>

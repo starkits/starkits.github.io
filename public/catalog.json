@@ -1,0 +1,2451 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-26",
+  "interpreter_pin": "v0.0.0-20260324133313-ffb3f39dd27a",
+  "ecosystem_versions": {
+    "starlark-go": "v0.0.0-20260324133313-ffb3f39dd27a",
+    "starlight": "v0.2.3",
+    "starlet": "v0.2.5",
+    "base": "v0.1.4",
+    "starbox": "v0.2.1",
+    "starcli": "v0.1.4"
+  },
+  "counts": {
+    "total_modules": 36,
+    "starlet_builtins": 21,
+    "starpkg_published": 14,
+    "starpkg_beta": 1,
+    "total_functions_indexed": 360
+  },
+  "archived_repos": [
+    {
+      "repo": "starpkg/mq",
+      "status": "archived",
+      "note": "Archived message queue prototype (superseded by planned MQLite evaluation STAR-114)."
+    },
+    {
+      "repo": "starpkg/excel",
+      "status": "archived",
+      "note": "Archived placeholder repository."
+    },
+    {
+      "repo": "starpkg/regex",
+      "status": "archived",
+      "note": "Archived; canonical regex module lives in 1set/starlet/lib/regex."
+    }
+  ],
+  "modules": [
+    {
+      "id": "starlet/atom",
+      "name": "atom",
+      "load_name": "atom",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Atomic counters and values for single-host coordination.",
+      "functions": [
+        {
+          "signature": "new_int(value=0) -> atom_int",
+          "description": "create an atomic integer cell, optionally seeded with `value`"
+        },
+        {
+          "signature": "new_float(value=0.0) -> atom_float",
+          "description": "create an atomic float cell, optionally seeded with `value`"
+        },
+        {
+          "signature": "new_string(value=\"\") -> atom_string",
+          "description": "create an atomic string cell, optionally seeded with `value`"
+        },
+        {
+          "signature": "get() -> int",
+          "description": "return the current value"
+        },
+        {
+          "signature": "set(value)",
+          "description": "store `value` (int); returns `None`"
+        },
+        {
+          "signature": "cas(old, new) -> bool",
+          "description": "atomically set to `new` only if the current value equals `old`; returns whether the swap happened"
+        },
+        {
+          "signature": "add(delta) -> int",
+          "description": "add `delta` (int) and return the new value"
+        },
+        {
+          "signature": "sub(delta) -> int",
+          "description": "subtract `delta` (int) and return the new value"
+        },
+        {
+          "signature": "inc() -> int",
+          "description": "add 1 and return the new value"
+        },
+        {
+          "signature": "dec() -> int",
+          "description": "subtract 1 and return the new value"
+        },
+        {
+          "signature": "get() -> float",
+          "description": "return the current value"
+        },
+        {
+          "signature": "add(delta) -> float",
+          "description": "add `delta` (float or int) and return the new value"
+        },
+        {
+          "signature": "sub(delta) -> float",
+          "description": "subtract `delta` (float or int) and return the new value"
+        },
+        {
+          "signature": "get() -> string",
+          "description": "return the current value"
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"atom\", \"new_int\")\nx = new_int()\nx.inc()\nx.set(20)\nprint(x.add(5), x.sub(3), x.cas(22, 100), x.get())\n# Output: 25 22 True 100",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/atom/README.md"
+    },
+    {
+      "id": "starlet/base64",
+      "name": "base64",
+      "load_name": "base64",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Standard, URL-safe, and raw Base64 encoding/decoding.",
+      "functions": [
+        {
+          "signature": "encode(data, encoding=\"standard\") -> string",
+          "description": "base64-encode a string or bytes, returning the encoded text"
+        },
+        {
+          "signature": "decode(data, encoding=\"standard\") -> string",
+          "description": "base64-decode a string or bytes, returning the decoded text"
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"base64\", \"encode\")\nprint(encode(\"hello\"))\nprint(encode(\"hello\", encoding=\"standard_raw\"))\nprint(encode(\"hello friend!\", encoding=\"url\"))\nprint(encode(\"hello friend!\", encoding=\"url_raw\"))\n# Output:\n# aGVsbG8=\n# aGVsbG8\n# aGVsbG8gZnJpZW5kIQ==\n# aGVsbG8gZnJpZW5kIQ",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/base64/README.md"
+    },
+    {
+      "id": "starlet/csv",
+      "name": "csv",
+      "load_name": "csv",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "CSV reading and writing with configurable delimiters.",
+      "functions": [
+        {
+          "signature": "read_all",
+          "description": "`read_all(source, comma=\",\", comment=\"\", lazy_quotes=False, trim_leading_space=False, fields_per_record=0, skip=0, limit=0) -> list`"
+        },
+        {
+          "signature": "read_dict",
+          "description": "`read_dict(source, comma=\",\", comment=\"\", lazy_quotes=False, trim_leading_space=False, fields_per_record=0, skip=0, limit=0) -> list`"
+        },
+        {
+          "signature": "write_all",
+          "description": "`write_all(data, comma=\",\") -> string`"
+        },
+        {
+          "signature": "write_dict",
+          "description": "`write_dict(data, header, comma=\",\") -> string`"
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"csv\", \"read_all\")\ndata_str = \"\"\"type,name,number_of_legs\ndog,spot,4\ncat,spot,3\nspider,samantha,8\n\"\"\"\ndata = read_all(data_str)\nprint(data)\n# Output: [[\"type\", \"name\", \"number_of_legs\"], [\"dog\", \"spot\", \"4\"], [\"cat\", \"spot\", \"3\"], [\"spider\", \"samantha\", \"8\"]]",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/csv/README.md"
+    },
+    {
+      "id": "starlet/file",
+      "name": "file",
+      "load_name": "file",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "filesystem"
+      ],
+      "starbox_sets": [
+        "Full"
+      ],
+      "summary": "Read/write files, list directories, and inspect filesystem metadata.",
+      "functions": [
+        {
+          "signature": "read_bytes(name) -> bytes",
+          "description": "Read the whole file and return its contents as bytes."
+        },
+        {
+          "signature": "read_string(name) -> str",
+          "description": "Read the whole file and return its contents as a string."
+        },
+        {
+          "signature": "read_lines(name) -> list",
+          "description": "Read the whole file and return its lines (without line endings) as a list of strings."
+        },
+        {
+          "signature": "read_json(name) -> value",
+          "description": "Read the file and decode its contents as a single JSON document."
+        },
+        {
+          "signature": "read_jsonl(name) -> list",
+          "description": "Read the file as JSON Lines (one JSON document per line; blank lines are skipped) and return a list of values."
+        },
+        {
+          "signature": "head_lines(name, n) -> list",
+          "description": "Return the first `n` lines of the file (or fewer if the file is shorter)."
+        },
+        {
+          "signature": "tail_lines(name, n) -> list",
+          "description": "Return the last `n` lines of the file (or fewer if the file is shorter)."
+        },
+        {
+          "signature": "count_lines(name) -> int",
+          "description": "Count the number of lines in the file."
+        },
+        {
+          "signature": "write_bytes(name, data) -> None",
+          "description": "Create or truncate the file and write `data` (string or bytes)."
+        },
+        {
+          "signature": "write_string(name, data) -> None",
+          "description": "Create or truncate the file and write `data` (string or bytes) as text."
+        },
+        {
+          "signature": "write_lines(name, data) -> None",
+          "description": "Create or truncate the file and write each item of `data` as a line."
+        },
+        {
+          "signature": "write_json(name, data) -> None",
+          "description": "Create or truncate the file; JSON-encode a value, or write string/bytes data verbatim."
+        },
+        {
+          "signature": "write_jsonl(name, data) -> None",
+          "description": "Create or truncate the file and write each item of `data` as a JSON line."
+        },
+        {
+          "signature": "append_bytes(name, data) -> None",
+          "description": "Append `data` (string or bytes) to the file, creating it if absent."
+        },
+        {
+          "signature": "append_string(name, data) -> None",
+          "description": "Append `data` (string or bytes) as text to the file, creating it if absent."
+        },
+        {
+          "signature": "append_lines(name, data) -> None",
+          "description": "Append each item of `data` as a line, creating the file if absent."
+        },
+        {
+          "signature": "append_json(name, data) -> None",
+          "description": "Append JSON-encoded data or raw string/bytes, without adding a separator."
+        },
+        {
+          "signature": "append_jsonl(name, data) -> None",
+          "description": "Append each item of `data` as a JSON line, creating the file if absent."
+        },
+        {
+          "signature": "stat(name, follow=False) -> FileStat",
+          "description": "Return a `FileStat` describing the file or directory."
+        },
+        {
+          "signature": "copyfile(src, dst, overwrite=False) -> str",
+          "description": "Copy a regular file and return the destination path."
+        },
+        {
+          "signature": "trim_bom(rd) -> str \\| bytes",
+          "description": "Strip a leading UTF-8 BOM from a string or bytes value (no file I/O)."
+        },
+        {
+          "signature": "get_md5() -> str",
+          "description": "method | Hex MD5 of the file contents."
+        },
+        {
+          "signature": "get_sha1() -> str",
+          "description": "method | Hex SHA-1 of the file contents."
+        },
+        {
+          "signature": "get_sha256() -> str",
+          "description": "method | Hex SHA-256 of the file contents."
+        },
+        {
+          "signature": "get_sha512() -> str",
+          "description": "method | Hex SHA-512 of the file contents."
+        }
+      ],
+      "config_keys": [],
+      "example": "load('file', 'read_bytes', 'read_string', 'read_lines')\nprint(read_bytes('testdata/aloha.txt') == b'ALOHA\\n')  # bytes, trailing newline kept\nprint(read_string('testdata/aloha.txt') == 'ALOHA\\n')  # same content as a string\nprint(read_lines('testdata/line_win.txt'))             # newline stripped, \\r\\n handled\n# Output:\n# True\n# True\n# [\"Line 1\", \"Line 2\", \"Line 3\"]",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/file/README.md"
+    },
+    {
+      "id": "starlet/go_idiomatic",
+      "name": "go_idiomatic",
+      "load_name": "go_idiomatic",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "log",
+        "process"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Go-flavored flat helpers: eval/try_eval, struct, shared_dict, length, distinct, hex, eprint/pprint, sleep/exit.",
+      "functions": [
+        {
+          "signature": "eval(source, vars={}) -> value",
+          "description": "Evaluate a Starlark expression. Parameters and examples."
+        },
+        {
+          "signature": "try_eval(source, vars={}) -> (value, error_info)",
+          "description": "Go-style value/error results. Return values and errors."
+        },
+        {
+          "signature": "length(obj) -> int",
+          "description": "Length of a string (in Unicode code points), bytes, or any sequence."
+        },
+        {
+          "signature": "sum(iterable, start=0) -> number",
+          "description": "Sum of `start` plus the items of `iterable`, left to right."
+        },
+        {
+          "signature": "distinct(iterable) -> iterable",
+          "description": "Iterable with duplicates removed; shape follows the input type."
+        },
+        {
+          "signature": "hex(x) -> str",
+          "description": "Lowercase hexadecimal string of an int, prefixed `0x`."
+        },
+        {
+          "signature": "oct(x) -> str",
+          "description": "Octal string of an int, prefixed `0o`."
+        },
+        {
+          "signature": "bin(x) -> str",
+          "description": "Binary string of an int, prefixed `0b`."
+        },
+        {
+          "signature": "bytes_hex(bytes, sep=\"\", bytes_per_sep=1) -> str",
+          "description": "Hex string of each byte, with an optional grouping separator."
+        },
+        {
+          "signature": "is_nil(x) -> bool",
+          "description": "Whether `x` is `nil`/`None` or a Go wrapper holding a nil value."
+        },
+        {
+          "signature": "sleep(secs)",
+          "description": "Block the current thread for `secs` seconds (cancellable)."
+        },
+        {
+          "signature": "module(name, **kv) -> module",
+          "description": "Build a `starlarkstruct` module named `name`."
+        },
+        {
+          "signature": "struct(**kv) -> struct",
+          "description": "Build an anonymous comparable struct."
+        },
+        {
+          "signature": "make_struct(name, **kv) -> struct",
+          "description": "Build a struct whose constructor name is `name`."
+        },
+        {
+          "signature": "shared_dict() -> shared_dict",
+          "description": "Create an empty dictionary with synchronized top-level access."
+        },
+        {
+          "signature": "make_shared_dict(name=\"\", data=None) -> shared_dict",
+          "description": "Create a shared dictionary with an optional type name and initial data."
+        },
+        {
+          "signature": "to_dict(v) -> value",
+          "description": "Convert a dict, `module`, `struct`, `GoStruct`, or `shared_dict`; usually returns a dict."
+        },
+        {
+          "signature": "eprint(*args, sep=\" \")",
+          "description": "`print`-style output to stderr."
+        },
+        {
+          "signature": "pprint(*args, sep=\" \")",
+          "description": "`print`-style output formatted as indented JSON."
+        },
+        {
+          "signature": "len() -> int",
+          "description": "Number of items in the dictionary."
+        },
+        {
+          "signature": "perform(fn)",
+          "description": "Call `fn(dict)` with the underlying plain dict while holding the lock, for atomic compound updates. Do not retain that dict or call locking methods on the owning `shared_dict` from the callback; output calls report busy rather than waiting."
+        },
+        {
+          "signature": "to_dict() -> dict",
+          "description": "Copy top-level entries into a plain dict. Inserting/removing clone entries is independent; nested values remain shared."
+        },
+        {
+          "signature": "to_json() -> str",
+          "description": "Serialize supported native data; a busy lock or unsupported host value raises an error."
+        },
+        {
+          "signature": "from_json(json_str)",
+          "description": "Decode a JSON object string and merge its pairs into the dictionary."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"go_idiomatic\", \"true\", \"false\", \"nil\")\nprint(true, false, nil)\n# Output: True False None",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/goidiomatic/README.md"
+    },
+    {
+      "id": "starlet/hashlib",
+      "name": "hashlib",
+      "load_name": "hashlib",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "MD5, SHA-1, SHA-256, SHA-512, and HMAC cryptographic digests.",
+      "functions": [
+        {
+          "signature": "md5(data) -> string",
+          "description": "Lowercase hex MD5 digest of `data` (string or bytes)."
+        },
+        {
+          "signature": "sha1(data) -> string",
+          "description": "Lowercase hex SHA-1 digest of `data` (string or bytes)."
+        },
+        {
+          "signature": "sha256(data) -> string",
+          "description": "Lowercase hex SHA-256 digest of `data` (string or bytes)."
+        },
+        {
+          "signature": "sha512(data) -> string",
+          "description": "Lowercase hex SHA-512 digest of `data` (string or bytes)."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"hashlib\", \"md5\")\nprint(md5(\"\"))\nprint(md5(\"Aloha!\"))\nprint(md5(b\"Aloha!\"))\n# Output:\n# d41d8cd98f00b204e9800998ecf8427e\n# de424bf3e7dcba091c27d652ada485fb\n# de424bf3e7dcba091c27d652ada485fb",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/hashlib/README.md"
+    },
+    {
+      "id": "starlet/http",
+      "name": "http",
+      "load_name": "http",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "network"
+      ],
+      "starbox_sets": [
+        "Network",
+        "Full"
+      ],
+      "summary": "Outbound HTTP client (get/post/put/delete/patch/head/call) with RequestGuard.",
+      "functions": [
+        {
+          "signature": "set_timeout(timeout)",
+          "description": "Set the default request timeout (seconds) for this module instance."
+        },
+        {
+          "signature": "get_timeout() -> float",
+          "description": "Return the current default request timeout (seconds) of this module instance."
+        },
+        {
+          "signature": "body() -> string",
+          "description": "Read and return the whole response body as a string. Re-readable."
+        },
+        {
+          "signature": "json() -> object",
+          "description": "Parse the body as JSON; returns `None` for empty/invalid JSON or JSON `null`. Read failures raise an error; use `try_json` to capture both kinds of failure."
+        },
+        {
+          "signature": "try_body() -> (string, error)",
+          "description": "Like `body()` but returns a `(value, error)` pair instead of aborting (e.g. when the response-size limit is exceeded)."
+        },
+        {
+          "signature": "try_json() -> (object, error)",
+          "description": "Like `json()` but a parse or read failure lands in the error slot instead of folding into `None`."
+        },
+        {
+          "signature": "set_status(code)",
+          "description": "Set the HTTP status code (must be 100–599)."
+        },
+        {
+          "signature": "set_code(code)",
+          "description": "Alias for `set_status`."
+        },
+        {
+          "signature": "add_header(key, value)",
+          "description": "Append a header value under `key`."
+        },
+        {
+          "signature": "set_content_type(content_type)",
+          "description": "Set the `Content-Type` header, overriding any implicit one."
+        },
+        {
+          "signature": "set_data(data)",
+          "description": "Set the body as binary; implies `Content-Type: application/octet-stream`."
+        },
+        {
+          "signature": "set_json(data)",
+          "description": "Marshal a Starlark value to JSON and set it as the body; implies `Content-Type: application/json`."
+        },
+        {
+          "signature": "set_text(data)",
+          "description": "Set the body as plain text; implies `Content-Type: text/plain`."
+        },
+        {
+          "signature": "set_html(data)",
+          "description": "Set the body as HTML; implies `Content-Type: text/html`."
+        }
+      ],
+      "config_keys": [],
+      "example": "load('http', 'get')\nres = get(test_server_url, params={\"a\": \"b\", \"c\": \"d\"})\nprint(res.url)\nprint(res.status_code)\nprint(res.body())\nprint(res.json())\n# Output:\n# http://127.0.0.1:PORT?a=b&c=d\n# 200\n# {\"hello\":\"world\"}\n# {\"hello\": \"world\"}",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/http/README.md"
+    },
+    {
+      "id": "starlet/json",
+      "name": "json",
+      "load_name": "json",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "JSON encode/decode, JSONPath queries, LLM output repair, and JSON Schema validation (with try_* twins).",
+      "functions": [
+        {
+          "signature": "encode(x) -> string",
+          "description": "Encode a Starlark value to compact JSON text (go.starlark.net stdlib)."
+        },
+        {
+          "signature": "encode_indent(x, *, prefix=\"\", indent=\"\\t\") -> string",
+          "description": "Encode a value using stdlib `encode` rules, then indent the JSON text."
+        },
+        {
+          "signature": "decode(x[, default]) -> value",
+          "description": "Decode a JSON string to a Starlark value; on bad input returns `default` if given, else errors."
+        },
+        {
+          "signature": "indent(str, *, prefix=\"\", indent=\"\\t\") -> string",
+          "description": "Pretty-print valid JSON text with the given prefix/indent unit (stdlib)."
+        }
+      ],
+      "config_keys": [],
+      "example": "load('json', 'encode')\nload(\"struct\", \"struct\")\ns = struct(a=\"Aloha\", b=0x10, c=True, d=[1,2,3])\nprint(encode(s))\n# Output: {\"a\":\"Aloha\",\"b\":16,\"c\":true,\"d\":[1,2,3]}",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/json/README.md"
+    },
+    {
+      "id": "starlet/log",
+      "name": "log",
+      "load_name": "log",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "log"
+      ],
+      "starbox_sets": [
+        "Network",
+        "Full"
+      ],
+      "summary": "Structured logging routed to the host's configured logger sink.",
+      "functions": [
+        {
+          "signature": "debug(msg, *misc, **kv) -> None",
+          "description": "Log `msg` at DEBUG level; returns `None`."
+        },
+        {
+          "signature": "info(msg, *misc, **kv) -> None",
+          "description": "Log `msg` at INFO level; returns `None`."
+        },
+        {
+          "signature": "warn(msg, *misc, **kv) -> None",
+          "description": "Log `msg` at WARN level; returns `None`."
+        },
+        {
+          "signature": "error(msg, *misc, **kv) -> None",
+          "description": "Log `msg` at ERROR level; returns `None` (does **not** halt the script)."
+        },
+        {
+          "signature": "fatal(msg, *misc, **kv) -> error",
+          "description": "Log `msg` at ERROR level, then raise the message as an error that halts the script."
+        }
+      ],
+      "config_keys": [],
+      "example": "load('log', 'debug')\ndebug('this is a debug message only')\n# Output:\n# DEBUG\tthis is a debug message only",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/log/README.md"
+    },
+    {
+      "id": "starlet/math",
+      "name": "math",
+      "load_name": "math",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Upstream Starlark math functions and constants (pi, e, ceil, floor, round, pow, trig, log).",
+      "functions": [
+        {
+          "signature": "math.ceil(x) -> int",
+          "description": "Smallest integer >= x."
+        },
+        {
+          "signature": "math.floor(x) -> int",
+          "description": "Largest integer <= x."
+        },
+        {
+          "signature": "math.round(x) -> float",
+          "description": "Nearest integer (half away from zero), returned as float."
+        },
+        {
+          "signature": "math.fabs(x) -> float",
+          "description": "Absolute value of x as float."
+        },
+        {
+          "signature": "math.pow(x, y) -> float",
+          "description": "x raised to power y."
+        },
+        {
+          "signature": "math.sqrt(x) -> float",
+          "description": "Square root of x."
+        },
+        {
+          "signature": "math.exp(x) -> float",
+          "description": "e**x."
+        },
+        {
+          "signature": "math.log(x, base=e) -> float",
+          "description": "Logarithm of x to given base (default natural log)."
+        },
+        {
+          "signature": "math.mod(x, y) -> float",
+          "description": "Floating-point remainder of x/y."
+        },
+        {
+          "signature": "math.remainder(x, y) -> float",
+          "description": "IEEE 754 floating-point remainder."
+        },
+        {
+          "signature": "math.copysign(x, y) -> float",
+          "description": "Value with magnitude of x and sign of y."
+        },
+        {
+          "signature": "math.sin/cos/tan/asin/acos/atan/atan2(...)",
+          "description": "Trigonometric functions (radians) plus degrees/radians/hypot."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"math\", \"math\")\nprint(math.floor(3.7), math.sqrt(9))",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/README.md"
+    },
+    {
+      "id": "starlet/net",
+      "name": "net",
+      "load_name": "net",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "network"
+      ],
+      "starbox_sets": [
+        "Network",
+        "Full"
+      ],
+      "summary": "Network lookup and connectivity helpers (DNS lookup, HTTP/TCP probes).",
+      "functions": [
+        {
+          "signature": "nslookup(domain, dns_server=None, timeout=10) -> list[string]",
+          "description": "resolve a domain to its IP addresses"
+        },
+        {
+          "signature": "tcping(hostname, port=80, count=4, timeout=10, interval=1) -> statistics",
+          "description": "measure TCP connect round-trip times to `hostname:port`"
+        },
+        {
+          "signature": "httping(url, count=4, timeout=10, interval=1) -> statistics",
+          "description": "measure HTTP connect round-trip times by issuing GET requests to `url`"
+        }
+      ],
+      "config_keys": [],
+      "example": "load('net', 'nslookup')\n# an IP literal resolves to itself without touching DNS\nprint(nslookup('8.8.8.8'))\n# Output:\n# [\"8.8.8.8\"]",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/net/README.md"
+    },
+    {
+      "id": "starlet/path",
+      "name": "path",
+      "load_name": "path",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "filesystem",
+        "process"
+      ],
+      "starbox_sets": [
+        "Full"
+      ],
+      "summary": "OS path manipulation (join, base, dir, ext, clean, glob) and cwd helpers.",
+      "functions": [
+        {
+          "signature": "join(*paths) -> string",
+          "description": "Join path elements with `/`; an absolute component resets the result, an empty component adds a trailing separator, no cleaning."
+        },
+        {
+          "signature": "basename(path) -> string",
+          "description": "Final component (everything after the last `/`); empty when `path` ends in `/`."
+        },
+        {
+          "signature": "dirname(path) -> string",
+          "description": "Directory part (everything before the last `/`), trailing slashes stripped unless all-slashes."
+        },
+        {
+          "signature": "normpath(path) -> string",
+          "description": "Collapse redundant separators and `..`/`.` lexically."
+        },
+        {
+          "signature": "split(path) -> (head, tail)",
+          "description": "Split into `(dirname, basename)`."
+        },
+        {
+          "signature": "splitext(path) -> (root, ext)",
+          "description": "Split off the extension at the last dot of the final component."
+        },
+        {
+          "signature": "isabs(path) -> bool",
+          "description": "Whether `path` is absolute (starts with `/`)."
+        },
+        {
+          "signature": "expanduser(path) -> string",
+          "description": "Replace a leading `~` with the current user's home directory (reads the host environment)."
+        },
+        {
+          "signature": "exists(path) -> bool",
+          "description": "Whether `path` exists (symlinks are followed)."
+        },
+        {
+          "signature": "is_file(path) -> bool",
+          "description": "Whether `path` exists and is a regular file (symlinks followed)."
+        },
+        {
+          "signature": "is_dir(path) -> bool",
+          "description": "Whether `path` exists and is a directory (symlinks followed)."
+        },
+        {
+          "signature": "is_link(path) -> bool",
+          "description": "Whether `path` exists and is a symbolic link (not followed)."
+        },
+        {
+          "signature": "listdir(path, recursive=False, filter=None) -> list[string]",
+          "description": "List directory contents, optionally recursively and filtered."
+        },
+        {
+          "signature": "getcwd() -> string",
+          "description": "Current working directory of the process."
+        },
+        {
+          "signature": "chdir(path) -> None",
+          "description": "Change the **process-wide** working directory (global side effect)."
+        },
+        {
+          "signature": "mkdir(path, mode=0o755) -> None",
+          "description": "Create a directory (and parents); existing directories are not an error."
+        },
+        {
+          "signature": "join(\"a\", \"/b\")",
+          "description": "`a/b` | `/b` (an absolute component resets the result)"
+        },
+        {
+          "signature": "join(\"a\", \"\")",
+          "description": "`a` | `a/` (an empty component adds a trailing separator)"
+        },
+        {
+          "signature": "join(\"a\", \"../b\")",
+          "description": "`b` | `a/../b` (no cleaning — apply `normpath` to collapse)"
+        },
+        {
+          "signature": "join(\"a//b\", \"c\")",
+          "description": "`a/b/c` | `a//b/c`"
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"path\", \"join\")\nprint(join(\"a\", \"b\", \"c\"))     # 'a/b/c'\nprint(join(\"a\", \"/b\", \"c\"))    # '/b/c'   (absolute resets)\nprint(join(\"a\", \"b\", \"\"))      # 'a/b/'   (empty adds trailing /)\nprint(join(\"a/b\", \"../../xyz\")) # 'a/b/../../xyz' (no cleaning)\n# Output: a/b/c\n# /b/c\n# a/b/\n# a/b/../../xyz",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/path/README.md"
+    },
+    {
+      "id": "starlet/random",
+      "name": "random",
+      "load_name": "random",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Pseudo-random numbers, choices, shuffling, and deterministic seeding.",
+      "functions": [
+        {
+          "signature": "randbytes(n=10) -> bytes",
+          "description": "Random byte string of `n` bytes."
+        },
+        {
+          "signature": "randstr(chars, n=10) -> str",
+          "description": "Random string of `n` characters drawn from `chars`."
+        },
+        {
+          "signature": "randb32(n=10, sep=0) -> str",
+          "description": "Random base32 string of `n` characters, optionally dash-separated every `sep` characters."
+        },
+        {
+          "signature": "randint(a, b) -> int",
+          "description": "Random integer `N` with `a <= N <= b`."
+        },
+        {
+          "signature": "random() -> float",
+          "description": "Random float in `[0.0, 1.0)`."
+        },
+        {
+          "signature": "uniform(a, b) -> float",
+          "description": "Random float between `a` and `b`."
+        },
+        {
+          "signature": "choice(seq) -> value",
+          "description": "Random element from the non-empty sequence `seq`."
+        },
+        {
+          "signature": "choices(population, weights=None, cum_weights=None, k=1) -> list",
+          "description": "`k`-sized list chosen from `population` with replacement, optionally weighted."
+        },
+        {
+          "signature": "shuffle(seq) -> None",
+          "description": "Shuffle the mutable sequence `seq` in place."
+        },
+        {
+          "signature": "uuid() -> str",
+          "description": "Random RFC 4122 version 4 UUID string."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"random\", \"randbytes\")\nb = randbytes(10)\nprint(len(b))\n# Output: 10",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/random/README.md"
+    },
+    {
+      "id": "starlet/re",
+      "name": "re",
+      "load_name": "re",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "legacy",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Legacy regular expression module (frozen for compatibility; prefer regex).",
+      "functions": [
+        {
+          "signature": "compile(pattern, flags=0) -> regexp",
+          "description": "Compile `pattern` into a reusable `regexp` object exposing `match`/`search`/`findall`/`split`/`sub` methods."
+        },
+        {
+          "signature": "search(pattern, string, flags=0) -> list \\| None",
+          "description": "Find the first match anywhere in `string`; return its `[start, end]` byte-index pair, or `None` if there is no match."
+        },
+        {
+          "signature": "match(pattern, string, flags=0) -> list",
+          "description": "Match only at the **beginning** of `string`; return `[(full_match, group1, ...)]` on success, or `[]` on no match."
+        },
+        {
+          "signature": "split(pattern, string, maxsplit=0, flags=0) -> tuple",
+          "description": "Split `string` on `pattern`. Capture-group text is **not** included (unlike Python)."
+        },
+        {
+          "signature": "findall(pattern, string, flags=0) -> tuple",
+          "description": "Return all non-overlapping matches; full match text with no groups, the single group's text with one group, or a tuple of group texts with several."
+        },
+        {
+          "signature": "sub(pattern, repl, string, count=0, flags=0) -> string",
+          "description": "Replace non-overlapping matches of `pattern` in `string` with the Go-template `repl`."
+        }
+      ],
+      "config_keys": [],
+      "example": "load('re', 'compile')\nfoo_r = compile(\"foo\")\nprint(foo_r.findall(\"foo bar baz\"))\n# Output:\n# (\"foo\",)",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/re/README.md"
+    },
+    {
+      "id": "starlet/regex",
+      "name": "regex",
+      "load_name": "regex",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Python-aligned regular expressions on Go RE2 (Match objects, named groups, linear-time ReDoS-safe, try_* twins).",
+      "functions": [
+        {
+          "signature": "compile(pattern, flags=0) -> Pattern",
+          "description": "compile a pattern into a reusable `Pattern` object"
+        },
+        {
+          "signature": "search(pattern, string, flags=0) -> Match",
+          "description": "first match anywhere → `Match`, or `None`"
+        },
+        {
+          "signature": "match(pattern, string, flags=0) -> Match",
+          "description": "match anchored at the **start** → `Match`, or `None`"
+        },
+        {
+          "signature": "fullmatch(pattern, string, flags=0) -> Match",
+          "description": "match the **whole** string → `Match`, or `None`"
+        },
+        {
+          "signature": "findall(pattern, string, flags=0) -> list",
+          "description": "all matches as a list (Python group shaping, see below)"
+        },
+        {
+          "signature": "finditer(pattern, string, flags=0) -> tuple",
+          "description": "a tuple of `Match` objects"
+        },
+        {
+          "signature": "sub(pattern, repl, string, count=0, flags=0) -> str",
+          "description": "replace matches → the result string"
+        },
+        {
+          "signature": "subn(pattern, repl, string, count=0, flags=0) -> (str, int)",
+          "description": "replace → `(result, num_replacements)`"
+        },
+        {
+          "signature": "split(pattern, string, maxsplit=0, flags=0) -> list",
+          "description": "split into a list, **including capture-group text** (Python semantics)"
+        },
+        {
+          "signature": "escape(pattern) -> str",
+          "description": "escape regex metacharacters in `pattern`"
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"regex\", \"search\", \"match\", \"fullmatch\")\nm = search(r'(\\w+)@(\\w+)', 'reach ann@host now')\nprint(m.group(0), m.group(1), m.group(2), m.span(0))\nprint(match('world', 'hello world'))\nprint(fullmatch('a+', 'aaa').group(0))\n# Output:\n# ann@host ann host (6, 14)\n# None\n# aaa",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/regex/README.md"
+    },
+    {
+      "id": "starlet/runtime",
+      "name": "runtime",
+      "load_name": "runtime",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "process"
+      ],
+      "starbox_sets": [
+        "Full"
+      ],
+      "summary": "Host OS/arch metadata and process environment access (requires explicit grant in StarCLI).",
+      "functions": [
+        {
+          "signature": "uptime() -> time.duration",
+          "description": "Time elapsed since `app_start` (package initialization)."
+        },
+        {
+          "signature": "getenv(key, default=None) -> value",
+          "description": "String value of environment variable `key`, or the supplied `default` (including `None`) if unset."
+        },
+        {
+          "signature": "putenv(key, value) -> None",
+          "description": "Set environment variable `key` to `value` (coerced to a string). `setenv` is an alias."
+        },
+        {
+          "signature": "setenv(key, value) -> None",
+          "description": "Alias of `putenv`."
+        },
+        {
+          "signature": "unsetenv(key) -> None",
+          "description": "Unset a single environment variable."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"runtime\", \"uptime\")\nprint(uptime())\n# Output: 883.583µs",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/runtime/README.md"
+    },
+    {
+      "id": "starlet/serial",
+      "name": "serial",
+      "load_name": "serial",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Lossless deterministic Starlark serialization (JSON + type tags for bytes/set/tuple/bigint/time).",
+      "functions": [
+        {
+          "signature": "dumps(value) -> string",
+          "description": "serialize a data value to a JSON-envelope string (deterministic; usable as a cache key)"
+        },
+        {
+          "signature": "loads(s) -> value",
+          "description": "reconstruct the value from a `dumps` string; returns a fresh, unfrozen value"
+        },
+        {
+          "signature": "try_dumps(value) -> tuple",
+          "description": "`dumps` variant returning `(result, error)` instead of aborting"
+        },
+        {
+          "signature": "try_loads(s) -> tuple",
+          "description": "`loads` variant returning `(result, error)` instead of aborting"
+        }
+      ],
+      "config_keys": [],
+      "example": "load('serial', 'dumps')\nprint(dumps({'b': 2, 'a': 1}))\n# Output: {\"a\":1,\"b\":2}",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/serial/README.md"
+    },
+    {
+      "id": "starlet/stats",
+      "name": "stats",
+      "load_name": "stats",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Descriptive statistics (mean, median, percentile, variance, stdev, correlation).",
+      "functions": [
+        {
+          "signature": "euclidean_distance(data1, data2) -> float",
+          "description": "Straight-line (L2) distance between two points."
+        },
+        {
+          "signature": "manhattan_distance(data1, data2) -> float",
+          "description": "Sum of absolute coordinate differences (L1 distance)."
+        },
+        {
+          "signature": "softmax(data) -> list",
+          "description": "Softmax transform; converts scores to probabilities summing to 1."
+        },
+        {
+          "signature": "sigmoid(data) -> list",
+          "description": "Element-wise sigmoid (logistic) transform."
+        },
+        {
+          "signature": "mode(data) -> list",
+          "description": "Most frequently occurring value(s); may return several."
+        },
+        {
+          "signature": "sum(data) -> float",
+          "description": "Sum of the values."
+        },
+        {
+          "signature": "max(data) -> float",
+          "description": "Maximum value."
+        },
+        {
+          "signature": "min(data) -> float",
+          "description": "Minimum value."
+        },
+        {
+          "signature": "midrange(data) -> float",
+          "description": "Average of the maximum and minimum values."
+        },
+        {
+          "signature": "average(data) -> float",
+          "description": "Arithmetic mean (alias of `mean`)."
+        },
+        {
+          "signature": "mean(data) -> float",
+          "description": "Arithmetic mean."
+        },
+        {
+          "signature": "geometric_mean(data) -> float",
+          "description": "Geometric mean."
+        },
+        {
+          "signature": "harmonic_mean(data) -> float",
+          "description": "Harmonic mean."
+        },
+        {
+          "signature": "trimean(data) -> float",
+          "description": "Trimean, a robust measure of central tendency."
+        },
+        {
+          "signature": "median(data) -> float",
+          "description": "Middle value."
+        },
+        {
+          "signature": "percentile(data, p) -> float",
+          "description": "Value below which `p`% of observations fall (interpolated)."
+        },
+        {
+          "signature": "percentile_nearest_rank(data, p) -> float",
+          "description": "Percentile via the nearest-rank method."
+        },
+        {
+          "signature": "variance(data) -> float",
+          "description": "Variance (population variance; alias of `population_variance`)."
+        },
+        {
+          "signature": "population_variance(data) -> float",
+          "description": "Variance of an entire population."
+        },
+        {
+          "signature": "sample_variance(data) -> float",
+          "description": "Variance of a sample (Bessel-corrected, `n-1`)."
+        },
+        {
+          "signature": "covariance(data1, data2) -> float",
+          "description": "Sample covariance between two datasets."
+        },
+        {
+          "signature": "covariance_population(data1, data2) -> float",
+          "description": "Population covariance between two datasets."
+        },
+        {
+          "signature": "correlation(data1, data2) -> float",
+          "description": "Correlation coefficient between two datasets."
+        },
+        {
+          "signature": "pearson(data1, data2) -> float",
+          "description": "Pearson product-moment correlation coefficient."
+        },
+        {
+          "signature": "standard_deviation(data) -> float",
+          "description": "Population standard deviation."
+        },
+        {
+          "signature": "stddev(data) -> float",
+          "description": "Alias of `standard_deviation`."
+        },
+        {
+          "signature": "stddev_sample(data) -> float",
+          "description": "Sample standard deviation (Bessel-corrected, `n-1`)."
+        },
+        {
+          "signature": "sample(data, take, replace=False) -> list",
+          "description": "Randomly draw `take` elements, with or without replacement."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"stats\", \"euclidean_distance\", \"manhattan_distance\")\nprint(euclidean_distance([3, 4], [0, 0]))\nprint(manhattan_distance([3, 4], [0, 0]))\n# Output:\n# 5.0\n# 7.0",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/stats/README.md"
+    },
+    {
+      "id": "starlet/string",
+      "name": "string",
+      "load_name": "string",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Extended string helpers (trim, case conversions, truncate, slug/word utilities).",
+      "functions": [
+        {
+          "signature": "length(obj) -> int",
+          "description": "Number of Unicode code points in a string (bytes for `bytes`, element count for any sequence)"
+        },
+        {
+          "signature": "reverse(s) -> string \\| bytes",
+          "description": "The value reversed (by rune for strings, by byte for `bytes`), preserving its type"
+        },
+        {
+          "signature": "index(s, sub) -> int",
+          "description": "Rune index of the first occurrence of `sub`; errors if not found"
+        },
+        {
+          "signature": "rindex(s, sub) -> int",
+          "description": "Rune index of the last occurrence of `sub`; errors if not found"
+        },
+        {
+          "signature": "find(s, sub) -> int",
+          "description": "Rune index of the first occurrence of `sub`, or `-1` if not found"
+        },
+        {
+          "signature": "rfind(s, sub) -> int",
+          "description": "Rune index of the last occurrence of `sub`, or `-1` if not found"
+        },
+        {
+          "signature": "substring(s, start, end=None) -> string",
+          "description": "Rune slice `[start:end)`; `end` defaults to the end of `s`; supports negative indices"
+        },
+        {
+          "signature": "codepoint(s, index) -> string",
+          "description": "The single character (code point) at rune `index`; supports a negative index"
+        },
+        {
+          "signature": "head(s, n) -> string",
+          "description": "First `n` runes of `s`, clamped to its length"
+        },
+        {
+          "signature": "tail(s, n) -> string",
+          "description": "Last `n` runes of `s`, clamped to its length"
+        },
+        {
+          "signature": "head_lines(s, n) -> string",
+          "description": "First `n` lines of `s` (split on `\\n`), clamped to the line count"
+        },
+        {
+          "signature": "tail_lines(s, n) -> string",
+          "description": "Last `n` lines of `s` (split on `\\n`), clamped to the line count"
+        },
+        {
+          "signature": "truncate(s, length, suffix=\"...\") -> string",
+          "description": "Shorten `s` to at most `length` runes, appending `suffix` when cut"
+        },
+        {
+          "signature": "escape(s) -> string \\| bytes",
+          "description": "HTML-escape `&`, `<`, `>`, `\"`, `'`"
+        },
+        {
+          "signature": "unescape(s) -> string \\| bytes",
+          "description": "Reverse of `escape`: HTML entities back to characters"
+        },
+        {
+          "signature": "quote(s) -> string \\| bytes",
+          "description": "Go-syntax double-quoted string literal (like `strconv.Quote`)"
+        },
+        {
+          "signature": "unquote(s) -> string \\| bytes",
+          "description": "Decode Go-style escapes, with or without enclosing double quotes; preserve the input on invalid escapes"
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"string\", \"length\")\nprint(length(\"我爱你\"), length(b\"☕\"), length([1, 2, \"#\", True, None]))\n# Output: 3 3 5",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/string/README.md"
+    },
+    {
+      "id": "starlet/struct",
+      "name": "struct",
+      "load_name": "struct",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Upstream immutable comparable records (struct(...) and make_struct).",
+      "functions": [
+        {
+          "signature": "struct(**kwargs) -> struct",
+          "description": "Construct an immutable, comparable anonymous struct record."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"go_idiomatic\", \"struct\")\np = struct(name=\"Ada\", lang=\"Starlark\")\nprint(p.name)",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/README.md"
+    },
+    {
+      "id": "starlet/time",
+      "name": "time",
+      "load_name": "time",
+      "kind": "builtin",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [
+        "Safe",
+        "Network",
+        "Full"
+      ],
+      "summary": "Upstream Starlark time, duration parsing, formatting, and timezone helpers.",
+      "functions": [
+        {
+          "signature": "time.now() -> Time",
+          "description": "Current time (host-injectable via thread clock for determinism)."
+        },
+        {
+          "signature": "time.parse_time(x, format=..., location=...) -> Time",
+          "description": "Parse a timestamp string into a Time value."
+        },
+        {
+          "signature": "time.parse_duration(d) -> Duration",
+          "description": "Parse a Go-style duration string (e.g. '1h30m')."
+        },
+        {
+          "signature": "time.from_timestamp(sec, nsec=0) -> Time",
+          "description": "Build a Time value from Unix epoch seconds/nanoseconds."
+        },
+        {
+          "signature": "time.time(year=..., month=..., day=..., ...) -> Time",
+          "description": "Construct a Time from calendar components."
+        },
+        {
+          "signature": "time.is_valid_timezone(loc) -> bool",
+          "description": "Check whether an IANA timezone name is valid."
+        }
+      ],
+      "config_keys": [],
+      "example": "load(\"time\", \"time\")\nd = time.parse_duration(\"1h30m\")\nprint(d.minutes)",
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/README.md"
+    },
+    {
+      "id": "starpkg/cache",
+      "name": "cache",
+      "load_name": "cache",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/cache",
+      "import_path": "github.com/starpkg/cache",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "In-process TTL key/value cache with size limits.",
+      "functions": [
+        {
+          "signature": "new_cache(max_entries=128, ttl=0)",
+          "description": "Creates a new **independent** in-memory cache instance. There is no central"
+        },
+        {
+          "signature": "set(key, value, ttl=None)",
+          "description": "Stores `value` under `key`. The value is snapshotted via `serial.dumps` into an"
+        },
+        {
+          "signature": "get(key, default=None)",
+          "description": "Returns the value stored under `key`, or `default` if the key is missing or"
+        },
+        {
+          "signature": "has(key)",
+          "description": "Reports whether `key` is present and not expired. Lazily purges the key if it has"
+        },
+        {
+          "signature": "delete(key)",
+          "description": "Removes `key` from the cache."
+        },
+        {
+          "signature": "clear()",
+          "description": "Removes all entries from the cache."
+        },
+        {
+          "signature": "keys()",
+          "description": "Returns the non-expired keys in **insertion order**. Expired entries are lazily"
+        },
+        {
+          "signature": "size()",
+          "description": "Returns the number of non-expired entries. Like `keys()`, it lazily purges"
+        }
+      ],
+      "config_keys": [
+        "max_entries",
+        "default_ttl"
+      ],
+      "example": "load(\"cache\", \"new_cache\")\n\n# Up to 1000 entries, 60s default TTL\nc = new_cache(max_entries=1000, ttl=60)\n\n# Defaults: 128 entries, no expiry\nd = new_cache()",
+      "docs_url": "https://github.com/starpkg/cache/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/cmd",
+      "name": "cmd",
+      "load_name": "cmd",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/cmd",
+      "import_path": "github.com/starpkg/cmd",
+      "version": "v0.1.2",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "process"
+      ],
+      "starbox_sets": [],
+      "summary": "Argv-only host command execution (disabled by default; host allowlist + Policy.EnvKeys).",
+      "functions": [
+        {
+          "signature": "run(command, …)",
+          "description": "Splits `command` into argv, hardens and checks it against the host allowlist,"
+        },
+        {
+          "signature": "which(command)",
+          "description": "Returns the full path to an executable found on `PATH`, or `None` if it is not"
+        }
+      ],
+      "config_keys": [
+        "cwd",
+        "env",
+        "timeout",
+        "combine_output",
+        "realtime_output",
+        "capture_output"
+      ],
+      "example": "load(\"cmd\", \"run\")\n\n# Host enabled the module with allow=[\"go\"]\nresult = run(\"go version\")\nprint(\"ok:\", result.success)      # True\nprint(\"code:\", result.exit_code)  # 0\nprint(result.stdout)",
+      "docs_url": "https://github.com/starpkg/cmd/blob/v0.1.2/docs/API.md"
+    },
+    {
+      "id": "starpkg/email",
+      "name": "email",
+      "load_name": "email",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/email",
+      "import_path": "github.com/starpkg/email",
+      "version": "v0.1.1",
+      "go_floor": "1.22",
+      "status": "published",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "starbox_sets": [],
+      "summary": "Send transactional email via Resend with host-capped local attachments.",
+      "functions": [],
+      "config_keys": [
+        "resend_api_key",
+        "sender_domain",
+        "max_attachment_size",
+        "set_resend_api_key",
+        "set_sender_domain",
+        "get_sender_domain",
+        "get_max_attachment_size"
+      ],
+      "example": "load(\"email\", \"send\", \"set_resend_api_key\", \"set_sender_domain\", \"get_sender_domain\")",
+      "docs_url": "https://github.com/starpkg/email/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/emoji",
+      "name": "emoji",
+      "load_name": "emoji",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/emoji",
+      "import_path": "github.com/starpkg/emoji",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "Emoji and Unicode symbol conversion with input/length guards.",
+      "functions": [
+        {
+          "signature": "emojize(text)",
+          "description": "Replaces every known `:shortcode:` in `text` with its emoji glyph and returns"
+        },
+        {
+          "signature": "demojize(text, delimiters=(\":\", \":\"))",
+          "description": "The inverse of `emojize`: replaces every emoji glyph in `text` with its"
+        },
+        {
+          "signature": "get(name)",
+          "description": "Returns the emoji glyph for a single shortcode, or `None` if the shortcode is"
+        },
+        {
+          "signature": "name(emoji)",
+          "description": "Returns the primary (canonical) shortcode for a single emoji glyph, without"
+        },
+        {
+          "signature": "describe(emoji)",
+          "description": "Returns the human-readable name for a single emoji glyph, or `None` if the glyph"
+        },
+        {
+          "signature": "number_to_emoji(value, keycap_ten=False)",
+          "description": "Maps each ASCII digit in `value` to its keycap emoji and returns the result"
+        },
+        {
+          "signature": "emoji_to_number(text)",
+          "description": "The inverse of `number_to_emoji`."
+        },
+        {
+          "signature": "time_to_emoji(value, minute=None)",
+          "description": "Returns the single clock-face emoji nearest to a time."
+        },
+        {
+          "signature": "letter_to_emoji(text, style=\"regional\")",
+          "description": "Maps Latin letters in `text` to emoji in one of three styles, returning the"
+        },
+        {
+          "signature": "symbol_to_emoji(text)",
+          "description": "Maps the well-defined punctuation characters `! ?"
+        },
+        {
+          "signature": "convert(value, kind=\"auto\")",
+          "description": "One entry point that dispatches to the conversion family named by `kind` and"
+        },
+        {
+          "signature": "info()",
+          "description": "Returns a dict describing the embedded dataset — useful for verifying which"
+        }
+      ],
+      "config_keys": [
+        "max_input_bytes"
+      ],
+      "example": "emojize(\"ship it :rocket: :no_such_code:\")   # ship it 🚀 :no_such_code:\nemojize(\":flag-fr:\")                          # 🇫🇷",
+      "docs_url": "https://github.com/starpkg/emoji/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/gum",
+      "name": "gum",
+      "load_name": "gum",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/gum",
+      "import_path": "github.com/starpkg/gum",
+      "version": "v0.2.1",
+      "go_floor": "1.25.8",
+      "status": "published",
+      "capabilities": [
+        "process"
+      ],
+      "starbox_sets": [],
+      "summary": "Interactive and headless terminal UI components (Charm v2) with depth/area/editor host controls.",
+      "functions": [
+        {
+          "signature": "input",
+          "description": "```text"
+        },
+        {
+          "signature": "write",
+          "description": "```text"
+        },
+        {
+          "signature": "select",
+          "description": "```text"
+        },
+        {
+          "signature": "multi_select",
+          "description": "```text"
+        },
+        {
+          "signature": "filter",
+          "description": "```text"
+        },
+        {
+          "signature": "confirm",
+          "description": "```text"
+        },
+        {
+          "signature": "file_pick",
+          "description": "```text"
+        },
+        {
+          "signature": "note",
+          "description": "```text"
+        },
+        {
+          "signature": "md",
+          "description": "```text"
+        },
+        {
+          "signature": "md_note",
+          "description": "```text"
+        },
+        {
+          "signature": "spin",
+          "description": "```text"
+        },
+        {
+          "signature": "colorize",
+          "description": "```text"
+        },
+        {
+          "signature": "code_block",
+          "description": "```text"
+        },
+        {
+          "signature": "style",
+          "description": "```text"
+        },
+        {
+          "signature": "table",
+          "description": "```text"
+        },
+        {
+          "signature": "tree",
+          "description": "```text"
+        },
+        {
+          "signature": "compose",
+          "description": "```text"
+        }
+      ],
+      "config_keys": [
+        "theme",
+        "width",
+        "height",
+        "editor"
+      ],
+      "example": "load(\"gum\", \"write\")\n\n# The external editor (Ctrl+E) is whatever the host configured via GUM_EDITOR\n# or NewModuleWithConfig; the script cannot change it.\nnotes = write(\n    title = \"Meeting Notes\",\n    description = \"Press Ctrl+E to open in your configured editor\",\n)\n\nprint(\"Notes recorded:\", len(notes) if notes else 0, \"characters\")",
+      "docs_url": "https://github.com/starpkg/gum/blob/v0.2.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/liquid",
+      "name": "liquid",
+      "load_name": "liquid",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/liquid",
+      "import_path": "github.com/starpkg/liquid",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "Shopify Liquid template rendering with render deadlines and isolated per-call bindings.",
+      "functions": [
+        {
+          "signature": "render(source, bindings=None, **kwargs)",
+          "description": "Parses and renders a Liquid template in one call."
+        },
+        {
+          "signature": "parse(source)",
+          "description": "Compiles a template once so it can be rendered repeatedly with different"
+        },
+        {
+          "signature": "Template.render(bindings=None, **kwargs)",
+          "description": "Renders a previously compiled template with the given bindings. Bindings follow"
+        }
+      ],
+      "config_keys": [
+        "max_output_size",
+        "strict",
+        "max_render_time"
+      ],
+      "example": "load(\"liquid\", \"render\")\n\n# One-shot render with a bindings dict\nrender(\"Hello {{ name }}! You have {{ count }} messages.\",\n       {\"name\": \"World\", \"count\": 3})\n# => \"Hello World! You have 3 messages.\"",
+      "docs_url": "https://github.com/starpkg/liquid/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/llm",
+      "name": "llm",
+      "load_name": "llm",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/llm",
+      "import_path": "github.com/starpkg/llm",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "starbox_sets": [],
+      "summary": "OpenAI-compatible chat completions and image generation with HostPolicy credential binding.",
+      "functions": [
+        {
+          "signature": "message(role?, text?, image?, image_file?, image_url?)",
+          "description": "Creates a message object for the `chat` function. It is data only — no API call"
+        },
+        {
+          "signature": "chat(text?, image?, image_file?, image_url?, messages?, model?, n?, max_tokens?, max_completion_tokens?, temperature?, top_p?, frequency_penalty?, presence_penalty?, stop?, response_format?, reasoning_effort?, retry?, full_response?, allow_error?, stream?, stream_callback?, kwargs?)",
+          "description": "Sends a chat completion request to the OpenAI (or OpenAI-compatible) API. The"
+        },
+        {
+          "signature": "draw(prompt, model?, n?, quality?, size?, style?, response_format?, background?, moderation?, output_format?, output_compression?, retry?, full_response?, allow_error?)",
+          "description": "Generates an image using DALL-E 2, DALL-E 3, or GPT Image 1. The model is"
+        }
+      ],
+      "config_keys": [
+        "openai_provider",
+        "openai_endpoint_url",
+        "openai_api_key",
+        "openai_gpt_model",
+        "openai_dalle_model",
+        "api_version",
+        "legacy_mode",
+        "request_timeout"
+      ],
+      "example": "load(\"llm\", \"message\")\n\nmsg = message(role=\"user\", text=\"Hello, who are you?\")",
+      "docs_url": "https://github.com/starpkg/llm/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/markdown",
+      "name": "markdown",
+      "load_name": "markdown",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/markdown",
+      "import_path": "github.com/starpkg/markdown",
+      "version": "v0.1.1",
+      "go_floor": "1.22",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "Goldmark Markdown-to-HTML conversion with input and deadline caps.",
+      "functions": [
+        {
+          "signature": "convert(text, unsafe?, heading_id?, linkify?, table?, task_list?, strikethrough?, footnote?, definition?, typograph?, emoji?, hard_wraps?)",
+          "description": "Converts Markdown `text` to an HTML string in one call."
+        },
+        {
+          "signature": "create_converter(unsafe?, heading_id?, linkify?, table?, task_list?, strikethrough?, footnote?, definition?, typograph?, emoji?, hard_wraps?)",
+          "description": "Builds a reusable converter with rendering options preset, and returns a"
+        },
+        {
+          "signature": "custom_converter(text)",
+          "description": "The callable returned by"
+        }
+      ],
+      "config_keys": [
+        "max_input_bytes",
+        "max_convert_time"
+      ],
+      "example": "load(\"markdown\", \"convert\")\n\n# Basic conversion.\nhtml = convert(text=\"# Hello World\\n\\nThis is **bold** text.\")\nprint(html)\n# <h1 id=\"hello-world\">Hello World</h1>\n# <p>This is <strong>bold</strong> text.</p>\n\n# Enable extra extensions per call.\nhtml = convert(\n    text=\"\"\"\n- [x] Done\n- [ ] Todo\n\n| Name | Value |\n|------|-------|\n| Key  | Val   |\n\n# ...",
+      "docs_url": "https://github.com/starpkg/markdown/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/qrcode",
+      "name": "qrcode",
+      "load_name": "qrcode",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/qrcode",
+      "import_path": "github.com/starpkg/qrcode",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "Deterministic QR code generation (ASCII, SVG, BMP) with host output size caps.",
+      "functions": [
+        {
+          "signature": "encode(content, level?, quiet_zone?)",
+          "description": "Encodes `content` into a QR code, running the underlying encoder once and"
+        },
+        {
+          "signature": "template(kind, level?, quiet_zone?, **params)",
+          "description": "Builds a QR from a named wire-format template, filling the standard boilerplate"
+        },
+        {
+          "signature": "QR.size",
+          "description": "Attribute (not a method). The module count per side of the encoded symbol,"
+        },
+        {
+          "signature": "QR.ascii(quiet_zone?)",
+          "description": "Renders the QR using Unicode half-block characters (`█`, `▀`, `▄`, space), two"
+        },
+        {
+          "signature": "QR.pure_ascii(quiet_zone?, on?, off?)",
+          "description": "Renders the QR using only printable ASCII, two characters per module so the"
+        },
+        {
+          "signature": "QR.svg(quiet_zone?, module_size?)",
+          "description": "Renders the QR as a scalable SVG vector image with crisp edges."
+        },
+        {
+          "signature": "QR.bmp(quiet_zone?, scale?)",
+          "description": "Renders the QR as a hand-written 1-bit (monochrome) BMP image — no `image/*`"
+        }
+      ],
+      "config_keys": [
+        "ec_level",
+        "quiet_zone",
+        "max_output_bytes"
+      ],
+      "example": "load(\"qrcode\", \"encode\")\n\nqr = encode(\"https://example.com\", level=\"M\")\nprint(qr.size)             # e.g. 25 — module count per side\n\nprint(qr.ascii())          # scan it straight from the terminal\nprint(qr.pure_ascii())     # ASCII-only (# and spaces), two chars per module\nsvg = qr.svg(module_size=6)\nraster = qr.bmp(scale=8)   # 1-bit BMP bytes — write to a .bmp file",
+      "docs_url": "https://github.com/starpkg/qrcode/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/sqlite",
+      "name": "sqlite",
+      "load_name": "sqlite",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/sqlite",
+      "import_path": "github.com/starpkg/sqlite",
+      "version": "v0.2.2",
+      "go_floor": "1.20",
+      "status": "published",
+      "capabilities": [
+        "filesystem",
+        "network"
+      ],
+      "starbox_sets": [],
+      "summary": "Local SQLite and remote libSQL/Turso client with connection pooling, cancellation, and HostPolicy UDF gating.",
+      "functions": [
+        {
+          "signature": "connect(database?, timeout?, busy_timeout?, foreign_keys?, journal_mode?, synchronous?, cache_size?)",
+          "description": "Creates a new local database connection with optional configuration. Any"
+        },
+        {
+          "signature": "connect_remote(url, auth_token?)",
+          "description": "Connects to a **remote libSQL server** — a self-hosted"
+        },
+        {
+          "signature": "close()",
+          "description": "Closes the database connection."
+        },
+        {
+          "signature": "execute(query, params?)",
+          "description": "Executes a SQL statement with optional parameters."
+        },
+        {
+          "signature": "batch(queries)",
+          "description": "Executes multiple SQL statements in a single transaction. If any operation"
+        },
+        {
+          "signature": "query(query, params?)",
+          "description": "Executes a SQL query and returns all results."
+        },
+        {
+          "signature": "query_one(query, params?)",
+          "description": "Executes a SQL query and returns the first row, or `None` if no rows are found."
+        },
+        {
+          "signature": "prepare(query)",
+          "description": "Creates a prepared statement for repeated execution."
+        },
+        {
+          "signature": "prepare_query(query)",
+          "description": "Creates a prepared query statement for repeated querying."
+        },
+        {
+          "signature": "begin()",
+          "description": "Begins a new transaction."
+        },
+        {
+          "signature": "create_table(table, columns, constraints?, indexes?, exist_ok?)",
+          "description": "Creates a new table with specified column definitions, optional table"
+        },
+        {
+          "signature": "drop_table(table)",
+          "description": "Drops (deletes) a table."
+        },
+        {
+          "signature": "table_exists(table)",
+          "description": "Checks if a table exists in the database."
+        },
+        {
+          "signature": "truncate_table(table)",
+          "description": "Removes all rows from a table (equivalent to `DELETE FROM table`)."
+        },
+        {
+          "signature": "insert(table, values)",
+          "description": "Inserts a single record into a table."
+        },
+        {
+          "signature": "insert_many(table, values_list)",
+          "description": "Inserts multiple records into a table in a single transaction."
+        },
+        {
+          "signature": "update(table, values, where?)",
+          "description": "Updates records in a table."
+        },
+        {
+          "signature": "upsert(table, values, conflict_columns)",
+          "description": "Inserts a record or updates it if it already exists (based on conflict columns)."
+        },
+        {
+          "signature": "delete(table, where?)",
+          "description": "Deletes records from a table."
+        },
+        {
+          "signature": "select(table, columns?, where?, order_by?, limit?, offset?)",
+          "description": "Selects records from a table with flexible filtering and sorting options."
+        },
+        {
+          "signature": "count(table, where?)",
+          "description": "Counts records in a table with optional filtering."
+        },
+        {
+          "signature": "attach(database, alias)",
+          "description": "Attaches another database with a specified alias. (When the host restricts file"
+        },
+        {
+          "signature": "detach(alias)",
+          "description": "Detaches a previously attached database."
+        },
+        {
+          "signature": "tables()",
+          "description": "Returns a list of all tables in the database."
+        },
+        {
+          "signature": "table_info(table)",
+          "description": "Returns detailed information about a table's columns."
+        },
+        {
+          "signature": "indices(table)",
+          "description": "Returns information about indices on a table."
+        },
+        {
+          "signature": "register_function(name, func, num_args=None, deterministic=False)",
+          "description": "Registers a custom SQL function that can be called from SQL queries."
+        }
+      ],
+      "config_keys": [
+        "database",
+        "timeout",
+        "busy_timeout",
+        "foreign_keys",
+        "journal_mode",
+        "synchronous",
+        "cache_size",
+        "max_rows"
+      ],
+      "example": "# Connect with defaults\ndb = connect()\n\n# Connect to a file database with custom settings\ndb = connect(\n    database=\"myapp.db\",\n    foreign_keys=True,\n    journal_mode=\"WAL\",\n    synchronous=\"NORMAL\",\n    busy_timeout=10.0\n)",
+      "docs_url": "https://github.com/starpkg/sqlite/blob/v0.2.2/docs/API.md"
+    },
+    {
+      "id": "starpkg/toml",
+      "name": "toml",
+      "load_name": "toml",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/toml",
+      "import_path": "github.com/starpkg/toml",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "TOML decode/encode with input, depth, and node limits.",
+      "functions": [
+        {
+          "signature": "decode(text) -> dict",
+          "description": "Parses a TOML document into Starlark values, returning the top-level table as a"
+        },
+        {
+          "signature": "encode(value) -> str",
+          "description": "Serializes a `dict` to TOML text. TOML documents are tables, so the top-level"
+        }
+      ],
+      "config_keys": [
+        "max_depth",
+        "max_nodes",
+        "max_input_bytes"
+      ],
+      "example": "load(\"toml\", \"decode\")\n\ndoc = decode(\"\"\"\nname = \"Ada\"\nlangs = [\"go\", \"python\"]\n\n[nested]\nk = \"v\"\n\"\"\")\ndoc[\"name\"]            # => \"Ada\"\ndoc[\"langs\"][0]        # => \"go\"\ndoc[\"nested\"][\"k\"]     # => \"v\"\n\n# Bytes input decodes identically to a string.\ndecode(b\"a = 1\")[\"a\"]  # => 1",
+      "docs_url": "https://github.com/starpkg/toml/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/totp",
+      "name": "totp",
+      "load_name": "totp",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/totp",
+      "import_path": "github.com/starpkg/totp",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "RFC 6238 TOTP code generation and verification with host max_skew limits.",
+      "functions": [
+        {
+          "signature": "generate_code(secret, time=0, period=<cfg>, digits=<cfg>, algorithm=\"SHA1\")",
+          "description": "Generates the current TOTP code for `secret`."
+        },
+        {
+          "signature": "validate(code, secret, time=0, period=<cfg>, digits=<cfg>, skew=1, algorithm=\"SHA1\")",
+          "description": "Validates `code` against `secret`."
+        },
+        {
+          "signature": "new_secret(issuer, account_name, period=<cfg>, digits=<cfg>, algorithm=\"SHA1\", secret_size=20)",
+          "description": "Mints a new shared secret and its provisioning URI for an authenticator app."
+        }
+      ],
+      "config_keys": [
+        "default_period",
+        "default_digits",
+        "max_skew"
+      ],
+      "example": "load(\"totp\", \"generate_code\")\n\n# Current code with module defaults\ncode = generate_code(secret)\n\n# Deterministic: pin the evaluation instant\ncode = generate_code(secret, time=1000000000)\n\n# 8-digit SHA256 code on a 60-second period\ncode = generate_code(secret, period=60, digits=8, algorithm=\"SHA256\")",
+      "docs_url": "https://github.com/starpkg/totp/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/web",
+      "name": "web",
+      "load_name": "web",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/web",
+      "import_path": "github.com/starpkg/web",
+      "version": "v0.1.1",
+      "go_floor": "1.25.0",
+      "status": "published",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "starbox_sets": [],
+      "summary": "Inbound Flask-style HTTP server with host-root static file binding, request caps, and auth/middleware.",
+      "functions": [
+        {
+          "signature": "create_server(host?, port?, server_header?)",
+          "description": "Creates an HTTP server."
+        },
+        {
+          "signature": "response(body, status?, headers?)",
+          "description": "Builds a plain response from a string body, an optional status code, and an"
+        },
+        {
+          "signature": "json_response(data, status?, headers?)",
+          "description": "Encodes `data` to JSON and sets `Content-Type: application/json`."
+        },
+        {
+          "signature": "html_response(content, status?, headers?)",
+          "description": "HTML response; sets `Content-Type: text/html`."
+        },
+        {
+          "signature": "text_response(text, status?)",
+          "description": "Plain-text response; sets `Content-Type: text/plain`."
+        },
+        {
+          "signature": "file_response(filepath, content_type?, filename?)",
+          "description": "Serves the file at `filepath` from disk."
+        },
+        {
+          "signature": "send_file(filepath, content_type?)",
+          "description": "Serves the file at `filepath` from disk — like `file_response` but without the"
+        },
+        {
+          "signature": "send_data(data, filename, content_type?)",
+          "description": "Sends the in-memory string `data` as a download."
+        },
+        {
+          "signature": "redirect(location, status?)",
+          "description": "Redirect response carrying a `Location` header."
+        },
+        {
+          "signature": "error_response(status, message?)",
+          "description": "Error response with the given status code and message body. If a matching"
+        },
+        {
+          "signature": "static_dir(root, index?, spa?, cache_control?)",
+          "description": "Builds a **read-only** static-file root, mounted on a server with"
+        },
+        {
+          "signature": "api_key_auth(keys?, header?, query_param?)",
+          "description": "API-key authenticator. Accepts a key supplied either in the named `header` or in"
+        },
+        {
+          "signature": "bearer_auth(validate_func, header?)",
+          "description": "Bearer-token authenticator. The `Bearer` scheme prefix (and its trailing space)"
+        },
+        {
+          "signature": "basic_auth(users?, realm?)",
+          "description": "HTTP Basic authenticator from a `{username: password}` dict."
+        },
+        {
+          "signature": "cors_middleware(origins?, methods?, headers?, credentials?)",
+          "description": "Cross-Origin Resource Sharing. Handles preflight `OPTIONS` with a `204` and"
+        },
+        {
+          "signature": "logging_middleware(format?)",
+          "description": "Logs each request to stdout."
+        },
+        {
+          "signature": "security_headers_middleware(frame_options?, content_type_options?, xss_protection?, hsts?, csp?, referrer_policy?)",
+          "description": "Adds common security response headers. Each option emits its header only when"
+        },
+        {
+          "signature": "timing_middleware(header?)",
+          "description": "Records handler duration and writes it to the named response header."
+        },
+        {
+          "signature": "json_middleware()",
+          "description": "Parses a JSON request body (when `Content-Type: application/json`) into the"
+        },
+        {
+          "signature": "compression_middleware(level?, min_size?, types?)",
+          "description": "gzip response compression when the client sends `Accept-Encoding: gzip`, the body"
+        },
+        {
+          "signature": "rate_limit_middleware(requests?, window?, key_func?)",
+          "description": "Per-key rate limiting: at most `requests` per `window` seconds. Over the limit"
+        },
+        {
+          "signature": "cache_middleware(max_age?, private?, patterns?, vary?)",
+          "description": "Adds `Cache-Control` (and optional `Vary`) headers to `GET` responses."
+        },
+        {
+          "signature": "request_size_middleware(max_content_length?, max_url_length?, max_headers?)",
+          "description": "Rejects oversized requests."
+        },
+        {
+          "signature": "body()",
+          "description": "Returns the raw request body as a string."
+        },
+        {
+          "signature": "json()",
+          "description": "Parses the body as JSON and returns the value."
+        },
+        {
+          "signature": "form()",
+          "description": "Parses URL-encoded / multipart form data into a dict."
+        },
+        {
+          "signature": "files()",
+          "description": "Returns uploaded files (multipart) keyed by field name."
+        },
+        {
+          "signature": "cookie(name)",
+          "description": "Returns the named cookie's value."
+        },
+        {
+          "signature": "param(name)",
+          "description": "Returns the named path parameter (e.g. `id` from `/users/{id}`)."
+        },
+        {
+          "signature": "bearer_token(header?)",
+          "description": "Extracts a Bearer token, stripping the `Bearer` scheme prefix and its trailing"
+        },
+        {
+          "signature": "basic_auth()",
+          "description": "Returns HTTP Basic credentials."
+        },
+        {
+          "signature": "delete_cookie(name, path?, domain?)",
+          "description": "Appends a `Set-Cookie` line that expires the named cookie (`Max-Age=0`)."
+        }
+      ],
+      "config_keys": [
+        "header",
+        "cookie",
+        "host",
+        "port",
+        "read_timeout",
+        "write_timeout",
+        "max_body_size",
+        "debug_mode",
+        "server_header",
+        "allow_public_bind",
+        "allow_unsafe_file_paths"
+      ],
+      "example": "srv = create_server(host=\"localhost\", port=8080)",
+      "docs_url": "https://github.com/starpkg/web/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/yaml",
+      "name": "yaml",
+      "load_name": "yaml",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/yaml",
+      "import_path": "github.com/starpkg/yaml",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "capabilities": [
+        "pure"
+      ],
+      "starbox_sets": [],
+      "summary": "YAML decode/encode preserving exact arbitrary-precision integers, timestamps, and alias/merge caps.",
+      "functions": [
+        {
+          "signature": "decode(text)",
+          "description": "Parses a YAML document and returns Starlark values."
+        },
+        {
+          "signature": "encode(value)",
+          "description": "Serializes a Starlark `value` to a YAML `str`. The value is first lowered to a"
+        }
+      ],
+      "config_keys": [
+        "max_depth",
+        "max_nodes",
+        "max_input_bytes",
+        "max_time",
+        "max_encode_depth"
+      ],
+      "example": "load(\"yaml\", \"decode\")\n\ndoc = decode(\"\"\"\nname: Ada\nlangs: [go, python]\nnested:\n  k: v\n\"\"\")\ndoc[\"name\"]            # => \"Ada\"\ndoc[\"langs\"][0]        # => \"go\"\ndoc[\"nested\"][\"k\"]     # => \"v\"\n\n# bytes input is accepted too\ndecode(b\"a: 1\")[\"a\"]   # => 1",
+      "docs_url": "https://github.com/starpkg/yaml/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "id": "starpkg/s3",
+      "name": "s3",
+      "load_name": "s3",
+      "kind": "starpkg",
+      "layer": "L3",
+      "repo": "starpkg/s3",
+      "import_path": "github.com/starpkg/s3",
+      "version": "untagged",
+      "go_floor": "1.21",
+      "status": "beta",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "starbox_sets": [],
+      "summary": "S3-compatible object storage (Beta, untagged, currently deferred from main release batch).",
+      "functions": [
+        {
+          "signature": "create_client(service_type?, region?, endpoint?, force_path_style?, use_ssl?, timeout?, max_retries?, part_size?, concurrency?, enable_logging?, user_agent?)",
+          "description": "Creates an S3 client. Every parameter is optional; an argument omitted falls"
+        },
+        {
+          "signature": "validate_bucket_name(name)",
+          "description": "Reports whether `name` is a valid S3 bucket name. A valid name is 3–63"
+        },
+        {
+          "signature": "validate_object_key(key)",
+          "description": "Reports whether `key` is a valid S3 object key. A valid key is non-empty, at"
+        },
+        {
+          "signature": "client.get_client_info()",
+          "description": "Returns the client's effective configuration. Secret values are never"
+        },
+        {
+          "signature": "client.get_public_url(bucket, key)",
+          "description": "Builds a public HTTP(S) URL for an object using the client's own `region` /"
+        },
+        {
+          "signature": "client.presign_url(bucket, key, expires_in=3600, method=\"GET\")",
+          "description": "Generates a pre-signed URL valid for `expires_in` seconds."
+        },
+        {
+          "signature": "client.create_bucket(bucket, region=None)",
+          "description": "Creates a bucket. When `region` is omitted, the client's configured region is"
+        },
+        {
+          "signature": "client.delete_bucket(bucket, force=False)",
+          "description": "Deletes a bucket. With `force=True`, all of the bucket's objects are deleted"
+        },
+        {
+          "signature": "client.list_buckets()",
+          "description": "Lists the buckets in the account."
+        },
+        {
+          "signature": "client.bucket_exists(bucket)",
+          "description": "Reports whether a bucket exists."
+        },
+        {
+          "signature": "client.get_bucket_info(bucket)",
+          "description": "Returns comprehensive bucket information. Several fields are gathered with"
+        },
+        {
+          "signature": "client.put_object(bucket, key, content, **options)",
+          "description": "Uploads an object from an in-memory string."
+        },
+        {
+          "signature": "client.put_object_file(bucket, key, file_path, **options)",
+          "description": "Uploads an object by reading a **local** file. (One of the module's two"
+        },
+        {
+          "signature": "client.get_object(bucket, key)",
+          "description": "Downloads an object and returns its body as a string."
+        },
+        {
+          "signature": "client.get_object_file(bucket, key, file_path)",
+          "description": "Downloads an object and writes it to a **local** file. (The module's second"
+        },
+        {
+          "signature": "client.delete_object(bucket, key)",
+          "description": "Deletes an object."
+        },
+        {
+          "signature": "client.list_objects(bucket, prefix=\"\", delimiter=\"\", max_keys=1000)",
+          "description": "Lists objects in a bucket. The object list is returned directly (not wrapped in"
+        },
+        {
+          "signature": "client.object_exists(bucket, key)",
+          "description": "Reports whether an object exists."
+        },
+        {
+          "signature": "client.get_object_info(bucket, key)",
+          "description": "Returns object metadata."
+        },
+        {
+          "signature": "client.set_object_info(bucket, key, **options)",
+          "description": "Sets object metadata and properties in place (implemented as a self-copy with"
+        },
+        {
+          "signature": "client.copy_object(src_bucket, src_key, dst_bucket, dst_key, **options)",
+          "description": "Copies an object from one location to another. When any object-writing option is"
+        }
+      ],
+      "config_keys": [
+        "supported_services",
+        "service_type",
+        "access_key",
+        "secret_key",
+        "session_token",
+        "region",
+        "endpoint",
+        "force_path_style",
+        "use_ssl",
+        "timeout",
+        "max_retries",
+        "part_size",
+        "concurrency",
+        "enable_logging",
+        "user_agent",
+        "file_root",
+        "allow_unsafe_file_paths",
+        "max_object_size"
+      ],
+      "example": "load(\"s3\", \"create_client\")\n\n# Region is enough for AWS auto-detection; credentials come from the host.\nclient = create_client(region=\"us-west-2\")\n\n# MinIO via an explicit endpoint\nminio = create_client(service_type=\"minio\", endpoint=\"localhost:9000\", use_ssl=False)\n\n# Cloudflare R2 (auto-detected from the endpoint)\nr2 = create_client(endpoint=\"https://<account>.r2.cloudflarestorage.com\")",
+      "docs_url": "https://github.com/starpkg/s3/blob/master/docs/API.md"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+name: Sync Ecosystem Catalog and AI Docs
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate catalog, ecosystem DAG, and llms.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf scripts/.cache
+          python3 scripts/build_starkits_data.py
+
+      - name: Setup Node & verify Astro build
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Build verification
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run build
+
+      - name: Open PR if generated artifacts changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet public/; then
+            echo "No catalog/doc drift detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="chore/sync-catalog-$(date -u +%Y%m%d)"
+          git checkout -b "$BRANCH"
+          git add public/
+          git commit -m "chore: refresh ecosystem catalog and llms.txt"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "chore: refresh ecosystem catalog and llms.txt" \
+            --body "Automated refresh of \`catalog.json\`, \`ecosystem.json\`, \`llms.txt\`, \`llms-full.txt\`, and \`skills/index.json\` from published release tags. DOC-01 open-source boundary scan and Astro build passed."

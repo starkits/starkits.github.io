@@ -1,0 +1,66 @@
+# Starkits
+
+> Embed Starlark (Python-like scripting) in Go — layered, capability-gated, deterministic, and honest by construction.
+
+Release snapshot: 2026-12-26 | Interpreter pin: `go.starlark.net@v0.0.0-20260324133313-ffb3f39dd27a`
+
+## Core Stack
+
+- [starlight v0.2.3](https://github.com/1set/starlight): L1 Go <-> Starlark value conversion (Go 1.19+)
+- [starlet v0.2.5](https://github.com/1set/starlet): L2 Machine runner + 21 stdlib-style builtin modules (Go 1.19+)
+- [starpkg/base v0.1.4](https://github.com/starpkg/base): L3 shared module/config/testing foundation (Go 1.19+)
+- [starbox v0.2.1](https://github.com/1set/starbox): L4 host embedding runtime, capability policies, and execution budgets (Go 1.19+)
+- [starcli v0.1.4](https://github.com/1set/starcli): L5 turnkey CLI, REPL, kit API, and six-platform packages (Go 1.26.0+; `brew install 1set/tap/starcli`)
+
+## Machine-Readable Artifacts
+
+- [Full Offline Scripting Reference](/llms-full.txt): Complete Starlark dialect rules, StarBox host guide, and module APIs in one file
+- [Module Catalog JSON](/catalog.json): Structured inventory of all 21 starlet builtins + 14 published starpkg modules (capabilities, Go floors, signatures, examples)
+- [Ecosystem Dependency DAG JSON](/ecosystem.json): L0-L5 nodes, published versions, Go floors, and verified go.mod edges
+- [Skills Index JSON](/skills/index.json): Per-module metadata for generating Claude/Cursor/Agent SKILL.md bundles
+
+## Starlet Builtin Modules (21, L2 — `github.com/1set/starlet@v0.2.5`)
+
+- [`atom`](https://github.com/1set/starlet/blob/v0.2.5/lib/atom/README.md) (pure): Atomic counters and values for single-host coordination.
+- [`base64`](https://github.com/1set/starlet/blob/v0.2.5/lib/base64/README.md) (pure): Standard, URL-safe, and raw Base64 encoding/decoding.
+- [`csv`](https://github.com/1set/starlet/blob/v0.2.5/lib/csv/README.md) (pure): CSV reading and writing with configurable delimiters.
+- [`file`](https://github.com/1set/starlet/blob/v0.2.5/lib/file/README.md) (filesystem): Read/write files, list directories, and inspect filesystem metadata.
+- [`go_idiomatic`](https://github.com/1set/starlet/blob/v0.2.5/lib/goidiomatic/README.md) (log, process): Go-flavored flat helpers: eval/try_eval, struct, shared_dict, length, distinct, hex, eprint/pprint, sleep/exit.
+- [`hashlib`](https://github.com/1set/starlet/blob/v0.2.5/lib/hashlib/README.md) (pure): MD5, SHA-1, SHA-256, SHA-512, and HMAC cryptographic digests.
+- [`http`](https://github.com/1set/starlet/blob/v0.2.5/lib/http/README.md) (network): Outbound HTTP client (get/post/put/delete/patch/head/call) with RequestGuard.
+- [`json`](https://github.com/1set/starlet/blob/v0.2.5/lib/json/README.md) (pure): JSON encode/decode, JSONPath queries, LLM output repair, and JSON Schema validation (with try_* twins).
+- [`log`](https://github.com/1set/starlet/blob/v0.2.5/lib/log/README.md) (log): Structured logging routed to the host's configured logger sink.
+- [`math`](https://github.com/1set/starlet/blob/v0.2.5/README.md) (pure): Upstream Starlark math functions and constants (pi, e, ceil, floor, round, pow, trig, log).
+- [`net`](https://github.com/1set/starlet/blob/v0.2.5/lib/net/README.md) (network): Network lookup and connectivity helpers (DNS lookup, HTTP/TCP probes).
+- [`path`](https://github.com/1set/starlet/blob/v0.2.5/lib/path/README.md) (filesystem, process): OS path manipulation (join, base, dir, ext, clean, glob) and cwd helpers.
+- [`random`](https://github.com/1set/starlet/blob/v0.2.5/lib/random/README.md) (pure): Pseudo-random numbers, choices, shuffling, and deterministic seeding.
+- [`re`](https://github.com/1set/starlet/blob/v0.2.5/lib/re/README.md) (pure) [legacy]: Legacy regular expression module (frozen for compatibility; prefer regex).
+- [`regex`](https://github.com/1set/starlet/blob/v0.2.5/lib/regex/README.md) (pure): Python-aligned regular expressions on Go RE2 (Match objects, named groups, linear-time ReDoS-safe, try_* twins).
+- [`runtime`](https://github.com/1set/starlet/blob/v0.2.5/lib/runtime/README.md) (process): Host OS/arch metadata and process environment access (requires explicit grant in StarCLI).
+- [`serial`](https://github.com/1set/starlet/blob/v0.2.5/lib/serial/README.md) (pure): Lossless deterministic Starlark serialization (JSON + type tags for bytes/set/tuple/bigint/time).
+- [`stats`](https://github.com/1set/starlet/blob/v0.2.5/lib/stats/README.md) (pure): Descriptive statistics (mean, median, percentile, variance, stdev, correlation).
+- [`string`](https://github.com/1set/starlet/blob/v0.2.5/lib/string/README.md) (pure): Extended string helpers (trim, case conversions, truncate, slug/word utilities).
+- [`struct`](https://github.com/1set/starlet/blob/v0.2.5/README.md) (pure): Upstream immutable comparable records (struct(...) and make_struct).
+- [`time`](https://github.com/1set/starlet/blob/v0.2.5/README.md) (pure): Upstream Starlark time, duration parsing, formatting, and timezone helpers.
+
+## Published StarPKG Domain Modules (14, L3)
+
+- [`cache` v0.1.1](https://github.com/starpkg/cache/blob/v0.1.1/docs/API.md) (pure, Go 1.19+): In-process TTL key/value cache with size limits.
+- [`cmd` v0.1.2](https://github.com/starpkg/cmd/blob/v0.1.2/docs/API.md) (process, Go 1.19+): Argv-only host command execution (disabled by default; host allowlist + Policy.EnvKeys).
+- [`email` v0.1.1](https://github.com/starpkg/email/blob/v0.1.1/docs/API.md) (network, filesystem, Go 1.22+): Send transactional email via Resend with host-capped local attachments.
+- [`emoji` v0.1.1](https://github.com/starpkg/emoji/blob/v0.1.1/docs/API.md) (pure, Go 1.19+): Emoji and Unicode symbol conversion with input/length guards.
+- [`gum` v0.2.1](https://github.com/starpkg/gum/blob/v0.2.1/docs/API.md) (process, Go 1.25.8+): Interactive and headless terminal UI components (Charm v2) with depth/area/editor host controls.
+- [`liquid` v0.1.1](https://github.com/starpkg/liquid/blob/v0.1.1/docs/API.md) (pure, Go 1.19+): Shopify Liquid template rendering with render deadlines and isolated per-call bindings.
+- [`llm` v0.1.1](https://github.com/starpkg/llm/blob/v0.1.1/docs/API.md) (network, filesystem, Go 1.19+): OpenAI-compatible chat completions and image generation with HostPolicy credential binding.
+- [`markdown` v0.1.1](https://github.com/starpkg/markdown/blob/v0.1.1/docs/API.md) (pure, Go 1.22+): Goldmark Markdown-to-HTML conversion with input and deadline caps.
+- [`qrcode` v0.1.1](https://github.com/starpkg/qrcode/blob/v0.1.1/docs/API.md) (pure, Go 1.19+): Deterministic QR code generation (ASCII, SVG, BMP) with host output size caps.
+- [`sqlite` v0.2.2](https://github.com/starpkg/sqlite/blob/v0.2.2/docs/API.md) (filesystem, network, Go 1.20+): Local SQLite and remote libSQL/Turso client with connection pooling, cancellation, and HostPolicy UDF gating.
+- [`toml` v0.1.1](https://github.com/starpkg/toml/blob/v0.1.1/docs/API.md) (pure, Go 1.19+): TOML decode/encode with input, depth, and node limits.
+- [`totp` v0.1.1](https://github.com/starpkg/totp/blob/v0.1.1/docs/API.md) (pure, Go 1.19+): RFC 6238 TOTP code generation and verification with host max_skew limits.
+- [`web` v0.1.1](https://github.com/starpkg/web/blob/v0.1.1/docs/API.md) (network, filesystem, Go 1.25.0+): Inbound Flask-style HTTP server with host-root static file binding, request caps, and auth/middleware.
+- [`yaml` v0.1.1](https://github.com/starpkg/yaml/blob/v0.1.1/docs/API.md) (pure, Go 1.19+): YAML decode/encode preserving exact arbitrary-precision integers, timestamps, and alias/merge caps.
+
+## Optional / Non-Default Status
+
+- `starpkg/s3`: Beta (untagged, deferred from current release batch)
+- `starpkg/mq`, `starpkg/excel`, `starpkg/regex`: Archived (`regex` lives in `starlet/lib/regex`)

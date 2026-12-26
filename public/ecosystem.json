@@ -1,0 +1,1180 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-26",
+  "interpreter_pin": "v0.0.0-20260324133313-ffb3f39dd27a",
+  "production_sdk": "1.27.4",
+  "layers": [
+    {
+      "id": "L0",
+      "title": "Interpreter",
+      "description": "Pinned upstream go.starlark.net (never forked)"
+    },
+    {
+      "id": "L1",
+      "title": "Value Bridge",
+      "description": "Go <-> Starlark conversion (1set/starlight)"
+    },
+    {
+      "id": "L2",
+      "title": "Runtime & Stdlib",
+      "description": "Machine runner + 21 builtins (1set/starlet)"
+    },
+    {
+      "id": "L3",
+      "title": "Domain Modules",
+      "description": "Independent third-party-backed modules (starpkg/*)"
+    },
+    {
+      "id": "L4",
+      "title": "Host Sandbox",
+      "description": "Capability gating, budgets, typed errors (1set/starbox)"
+    },
+    {
+      "id": "L5",
+      "title": "CLI & Kit",
+      "description": "Turnkey CLI, Homebrew, and embeddable kit (1set/starcli)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "starlark-go",
+      "name": "go.starlark.net",
+      "layer": "L0",
+      "repo": "google/starlark-go",
+      "import_path": "go.starlark.net",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a",
+      "status": "pinned-upstream",
+      "role": "Upstream Starlark-in-Go interpreter (pinned, never forked)",
+      "highlights": [
+        "Pinned across every Star* repository for reproducible dialect and bytecode compatibility",
+        "Explicit FileOptions per run (never process-global dialect mutation)"
+      ],
+      "go_floor": "1.19",
+      "direct_ecosystem_deps": [],
+      "url": "https://github.com/google/starlark-go"
+    },
+    {
+      "id": "starlight",
+      "name": "starlight",
+      "layer": "L1",
+      "repo": "1set/starlight",
+      "import_path": "github.com/1set/starlight",
+      "version": "v0.2.3",
+      "status": "published",
+      "role": "Bidirectional Go <-> Starlark value bridge (foundation)",
+      "highlights": [
+        "No host panics from script input; checked numeric narrowing",
+        "Deterministic sorted Go map iteration and value-comparable keys (including *big.Int)",
+        "Bounded type caches and cycle-safe string/value conversion"
+      ],
+      "go_floor": "1.19",
+      "direct_ecosystem_deps": [
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/1set/starlight",
+      "release_url": "https://github.com/1set/starlight/releases/tag/v0.2.3"
+    },
+    {
+      "id": "starlet",
+      "name": "starlet",
+      "layer": "L2",
+      "repo": "1set/starlet",
+      "import_path": "github.com/1set/starlet",
+      "version": "v0.2.5",
+      "status": "published",
+      "role": "Machine runner + 21 stdlib-style builtin modules + dataconv",
+      "highlights": [
+        "21 builtin modules classified by host capability (Pure/Log/Process/FileSystem/Network)",
+        "Read-only expression eval/try_eval in go_idiomatic, strict JSON/Schema, RE2 regex, lossless serial",
+        "Per-run step & print byte budgets and fail-fast concurrent SharedDict output"
+      ],
+      "go_floor": "1.19",
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlight",
+          "version": "v0.2.3"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/1set/starlet",
+      "release_url": "https://github.com/1set/starlet/releases/tag/v0.2.5"
+    },
+    {
+      "id": "base",
+      "name": "starpkg/base",
+      "layer": "L3",
+      "repo": "starpkg/base",
+      "import_path": "github.com/starpkg/base",
+      "version": "v0.1.4",
+      "status": "published",
+      "role": "Shared plumbing for starpkg domain modules (config, host-only/secret options, Starlark test harness)",
+      "highlights": [
+        "Unified ConfigOption system with SetSecret (write-only) and SetHostOnly (immutable by scripts)",
+        "Arbitrary-precision big.Int conversion and path/retry/context helpers"
+      ],
+      "go_floor": "1.19",
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/1set/starlight",
+          "version": "v0.2.3"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/base",
+      "release_url": "https://github.com/starpkg/base/releases/tag/v0.1.4"
+    },
+    {
+      "id": "starbox",
+      "name": "starbox",
+      "layer": "L4",
+      "repo": "1set/starbox",
+      "import_path": "github.com/1set/starbox",
+      "version": "v0.2.1",
+      "status": "published",
+      "role": "Host embedding runtime: module-set policies, execution budgets, typed errors, static Check",
+      "highlights": [
+        "Four capability tiers (Empty / Safe / Network / Full) + default-deny Policy",
+        "Per-run step & output-entry caps preserved across Reset; typed ClassifyRunError",
+        "Opt-in single-request worker isolation prototype in progress (PR #39 / STAR-101)"
+      ],
+      "go_floor": "1.19",
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/1set/starbox",
+      "release_url": "https://github.com/1set/starbox/releases/tag/v0.2.1"
+    },
+    {
+      "id": "starcli",
+      "name": "starcli",
+      "layer": "L5",
+      "repo": "1set/starcli",
+      "import_path": "github.com/1set/starcli",
+      "version": "v0.1.4",
+      "status": "published",
+      "role": "Turnkey CLI, REPL, web runner, Homebrew distribution, and reusable Go kit API",
+      "highlights": [
+        "Wires Starbox + 21 starlet builtins + 14 published starpkg domain modules",
+        "Six native platform archives (Linux/macOS/Windows x amd64/arm64) + Homebrew tap (1set/tap/starcli)",
+        "Capability-gated CLI tiers (--caps safe|network|full|open, --allow-cmd, --dangerously-allow-all)"
+      ],
+      "go_floor": "1.26.0",
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starbox",
+          "version": "v0.2.1"
+        },
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/cache",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/cmd",
+          "version": "v0.1.2"
+        },
+        {
+          "module": "github.com/starpkg/email",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/emoji",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/gum",
+          "version": "v0.2.1"
+        },
+        {
+          "module": "github.com/starpkg/liquid",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/llm",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/markdown",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/qrcode",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/sqlite",
+          "version": "v0.2.2"
+        },
+        {
+          "module": "github.com/starpkg/toml",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/totp",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/web",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "github.com/starpkg/yaml",
+          "version": "v0.1.1"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/1set/starcli",
+      "release_url": "https://github.com/1set/starcli/releases/tag/v0.1.4"
+    },
+    {
+      "id": "starpkg-cache",
+      "name": "cache",
+      "layer": "L3",
+      "repo": "starpkg/cache",
+      "import_path": "github.com/starpkg/cache",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "In-process TTL key/value cache with size limits.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/cache",
+      "release_url": "https://github.com/starpkg/cache/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-cmd",
+      "name": "cmd",
+      "layer": "L3",
+      "repo": "starpkg/cmd",
+      "import_path": "github.com/starpkg/cmd",
+      "version": "v0.1.2",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "Argv-only host command execution (disabled by default; host allowlist + Policy.EnvKeys).",
+      "capabilities": [
+        "process"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/cmd",
+      "release_url": "https://github.com/starpkg/cmd/releases/tag/v0.1.2"
+    },
+    {
+      "id": "starpkg-email",
+      "name": "email",
+      "layer": "L3",
+      "repo": "starpkg/email",
+      "import_path": "github.com/starpkg/email",
+      "version": "v0.1.1",
+      "go_floor": "1.22",
+      "status": "published",
+      "role": "Send transactional email via Resend with host-capped local attachments.",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/gut",
+          "version": "v0.0.0-20201117175203-a82363231997"
+        },
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/email",
+      "release_url": "https://github.com/starpkg/email/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-emoji",
+      "name": "emoji",
+      "layer": "L3",
+      "repo": "starpkg/emoji",
+      "import_path": "github.com/starpkg/emoji",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "Emoji and Unicode symbol conversion with input/length guards.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/emoji",
+      "release_url": "https://github.com/starpkg/emoji/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-gum",
+      "name": "gum",
+      "layer": "L3",
+      "repo": "starpkg/gum",
+      "import_path": "github.com/starpkg/gum",
+      "version": "v0.2.1",
+      "go_floor": "1.25.8",
+      "status": "published",
+      "role": "Interactive and headless terminal UI components (Charm v2) with depth/area/editor host controls.",
+      "capabilities": [
+        "process"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/gum",
+      "release_url": "https://github.com/starpkg/gum/releases/tag/v0.2.1"
+    },
+    {
+      "id": "starpkg-liquid",
+      "name": "liquid",
+      "layer": "L3",
+      "repo": "starpkg/liquid",
+      "import_path": "github.com/starpkg/liquid",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "Shopify Liquid template rendering with render deadlines and isolated per-call bindings.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/liquid",
+      "release_url": "https://github.com/starpkg/liquid/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-llm",
+      "name": "llm",
+      "layer": "L3",
+      "repo": "starpkg/llm",
+      "import_path": "github.com/starpkg/llm",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "OpenAI-compatible chat completions and image generation with HostPolicy credential binding.",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/llm",
+      "release_url": "https://github.com/starpkg/llm/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-markdown",
+      "name": "markdown",
+      "layer": "L3",
+      "repo": "starpkg/markdown",
+      "import_path": "github.com/starpkg/markdown",
+      "version": "v0.1.1",
+      "go_floor": "1.22",
+      "status": "published",
+      "role": "Goldmark Markdown-to-HTML conversion with input and deadline caps.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/markdown",
+      "release_url": "https://github.com/starpkg/markdown/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-qrcode",
+      "name": "qrcode",
+      "layer": "L3",
+      "repo": "starpkg/qrcode",
+      "import_path": "github.com/starpkg/qrcode",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "Deterministic QR code generation (ASCII, SVG, BMP) with host output size caps.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/qrcode",
+      "release_url": "https://github.com/starpkg/qrcode/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-sqlite",
+      "name": "sqlite",
+      "layer": "L3",
+      "repo": "starpkg/sqlite",
+      "import_path": "github.com/starpkg/sqlite",
+      "version": "v0.2.2",
+      "go_floor": "1.20",
+      "status": "published",
+      "role": "Local SQLite and remote libSQL/Turso client with connection pooling, cancellation, and HostPolicy UDF gating.",
+      "capabilities": [
+        "filesystem",
+        "network"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/sqlite",
+      "release_url": "https://github.com/starpkg/sqlite/releases/tag/v0.2.2"
+    },
+    {
+      "id": "starpkg-toml",
+      "name": "toml",
+      "layer": "L3",
+      "repo": "starpkg/toml",
+      "import_path": "github.com/starpkg/toml",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "TOML decode/encode with input, depth, and node limits.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/toml",
+      "release_url": "https://github.com/starpkg/toml/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-totp",
+      "name": "totp",
+      "layer": "L3",
+      "repo": "starpkg/totp",
+      "import_path": "github.com/starpkg/totp",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "RFC 6238 TOTP code generation and verification with host max_skew limits.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/totp",
+      "release_url": "https://github.com/starpkg/totp/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-web",
+      "name": "web",
+      "layer": "L3",
+      "repo": "starpkg/web",
+      "import_path": "github.com/starpkg/web",
+      "version": "v0.1.1",
+      "go_floor": "1.25.0",
+      "status": "published",
+      "role": "Inbound Flask-style HTTP server with host-root static file binding, request caps, and auth/middleware.",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/1set/starlight",
+          "version": "v0.2.3"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/web",
+      "release_url": "https://github.com/starpkg/web/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-yaml",
+      "name": "yaml",
+      "layer": "L3",
+      "repo": "starpkg/yaml",
+      "import_path": "github.com/starpkg/yaml",
+      "version": "v0.1.1",
+      "go_floor": "1.19",
+      "status": "published",
+      "role": "YAML decode/encode preserving exact arbitrary-precision integers, timestamps, and alias/merge caps.",
+      "capabilities": [
+        "pure"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.5"
+        },
+        {
+          "module": "github.com/1set/starlight",
+          "version": "v0.2.3"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.4"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/yaml",
+      "release_url": "https://github.com/starpkg/yaml/releases/tag/v0.1.1"
+    },
+    {
+      "id": "starpkg-s3",
+      "name": "s3",
+      "layer": "L3",
+      "repo": "starpkg/s3",
+      "import_path": "github.com/starpkg/s3",
+      "version": "untagged",
+      "go_floor": "1.21",
+      "status": "beta",
+      "role": "S3-compatible object storage (Beta, untagged, currently deferred from main release batch).",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "direct_ecosystem_deps": [
+        {
+          "module": "github.com/1set/starlet",
+          "version": "v0.2.3"
+        },
+        {
+          "module": "github.com/starpkg/base",
+          "version": "v0.1.3"
+        },
+        {
+          "module": "go.starlark.net",
+          "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+        }
+      ],
+      "url": "https://github.com/starpkg/s3",
+      "release_url": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "starlight",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starlet",
+      "to": "starlight",
+      "kind": "go.mod",
+      "version": "v0.2.3"
+    },
+    {
+      "from": "starlet",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "base",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "base",
+      "to": "starlight",
+      "kind": "go.mod",
+      "version": "v0.2.3"
+    },
+    {
+      "from": "base",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starbox",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starbox",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starcli",
+      "to": "starbox",
+      "kind": "go.mod",
+      "version": "v0.2.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-cache",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-cmd",
+      "kind": "go.mod",
+      "version": "v0.1.2"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-email",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-emoji",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-gum",
+      "kind": "go.mod",
+      "version": "v0.2.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-liquid",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-llm",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-markdown",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-qrcode",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-sqlite",
+      "kind": "go.mod",
+      "version": "v0.2.2"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-toml",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-totp",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-web",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starpkg-yaml",
+      "kind": "go.mod",
+      "version": "v0.1.1"
+    },
+    {
+      "from": "starcli",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-cache",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-cache",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-cache",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-cmd",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-cmd",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-cmd",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-email",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-email",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-email",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-emoji",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-emoji",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-emoji",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-gum",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-gum",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-gum",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-liquid",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-liquid",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-liquid",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-llm",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-llm",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-llm",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-markdown",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-markdown",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-markdown",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-qrcode",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-qrcode",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-qrcode",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-sqlite",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-sqlite",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-sqlite",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-toml",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-toml",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-toml",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-totp",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-totp",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-totp",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-web",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-web",
+      "to": "starlight",
+      "kind": "go.mod",
+      "version": "v0.2.3"
+    },
+    {
+      "from": "starpkg-web",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-web",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-yaml",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.5"
+    },
+    {
+      "from": "starpkg-yaml",
+      "to": "starlight",
+      "kind": "go.mod",
+      "version": "v0.2.3"
+    },
+    {
+      "from": "starpkg-yaml",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.4"
+    },
+    {
+      "from": "starpkg-yaml",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starpkg-s3",
+      "to": "starlet",
+      "kind": "go.mod",
+      "version": "v0.2.3"
+    },
+    {
+      "from": "starpkg-s3",
+      "to": "base",
+      "kind": "go.mod",
+      "version": "v0.1.3"
+    },
+    {
+      "from": "starpkg-s3",
+      "to": "starlark-go",
+      "kind": "go.mod",
+      "version": "v0.0.0-20260324133313-ffb3f39dd27a"
+    },
+    {
+      "from": "starbox",
+      "to": "starpkg",
+      "kind": "host-gating",
+      "note": "Starbox registers and gates starpkg side-effect modules on the host side"
+    }
+  ],
+  "archived": [
+    {
+      "repo": "starpkg/mq",
+      "status": "archived",
+      "note": "Archived message queue prototype (superseded by planned MQLite evaluation STAR-114)."
+    },
+    {
+      "repo": "starpkg/excel",
+      "status": "archived",
+      "note": "Archived placeholder repository."
+    },
+    {
+      "repo": "starpkg/regex",
+      "status": "archived",
+      "note": "Archived; canonical regex module lives in 1set/starlet/lib/regex."
+    }
+  ]
+}

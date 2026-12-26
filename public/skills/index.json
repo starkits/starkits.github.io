@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-26",
+  "description": "Per-module skill metadata derived from catalog.json for selective SKILL.md export",
+  "skills": [
+    {
+      "slug": "starkits-atom",
+      "module": "starlet/atom",
+      "load_name": "atom",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Atomic counters and values for single-host coordination.",
+      "function_count": 14,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/atom/README.md"
+    },
+    {
+      "slug": "starkits-base64",
+      "module": "starlet/base64",
+      "load_name": "base64",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Standard, URL-safe, and raw Base64 encoding/decoding.",
+      "function_count": 2,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/base64/README.md"
+    },
+    {
+      "slug": "starkits-csv",
+      "module": "starlet/csv",
+      "load_name": "csv",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "CSV reading and writing with configurable delimiters.",
+      "function_count": 4,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/csv/README.md"
+    },
+    {
+      "slug": "starkits-file",
+      "module": "starlet/file",
+      "load_name": "file",
+      "version": "v0.2.5",
+      "capabilities": [
+        "filesystem"
+      ],
+      "summary": "Read/write files, list directories, and inspect filesystem metadata.",
+      "function_count": 25,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/file/README.md"
+    },
+    {
+      "slug": "starkits-go-idiomatic",
+      "module": "starlet/go_idiomatic",
+      "load_name": "go_idiomatic",
+      "version": "v0.2.5",
+      "capabilities": [
+        "log",
+        "process"
+      ],
+      "summary": "Go-flavored flat helpers: eval/try_eval, struct, shared_dict, length, distinct, hex, eprint/pprint, sleep/exit.",
+      "function_count": 24,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/goidiomatic/README.md"
+    },
+    {
+      "slug": "starkits-hashlib",
+      "module": "starlet/hashlib",
+      "load_name": "hashlib",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "MD5, SHA-1, SHA-256, SHA-512, and HMAC cryptographic digests.",
+      "function_count": 4,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/hashlib/README.md"
+    },
+    {
+      "slug": "starkits-http",
+      "module": "starlet/http",
+      "load_name": "http",
+      "version": "v0.2.5",
+      "capabilities": [
+        "network"
+      ],
+      "summary": "Outbound HTTP client (get/post/put/delete/patch/head/call) with RequestGuard.",
+      "function_count": 14,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/http/README.md"
+    },
+    {
+      "slug": "starkits-json",
+      "module": "starlet/json",
+      "load_name": "json",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "JSON encode/decode, JSONPath queries, LLM output repair, and JSON Schema validation (with try_* twins).",
+      "function_count": 4,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/json/README.md"
+    },
+    {
+      "slug": "starkits-log",
+      "module": "starlet/log",
+      "load_name": "log",
+      "version": "v0.2.5",
+      "capabilities": [
+        "log"
+      ],
+      "summary": "Structured logging routed to the host's configured logger sink.",
+      "function_count": 5,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/log/README.md"
+    },
+    {
+      "slug": "starkits-math",
+      "module": "starlet/math",
+      "load_name": "math",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Upstream Starlark math functions and constants (pi, e, ceil, floor, round, pow, trig, log).",
+      "function_count": 12,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/README.md"
+    },
+    {
+      "slug": "starkits-net",
+      "module": "starlet/net",
+      "load_name": "net",
+      "version": "v0.2.5",
+      "capabilities": [
+        "network"
+      ],
+      "summary": "Network lookup and connectivity helpers (DNS lookup, HTTP/TCP probes).",
+      "function_count": 3,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/net/README.md"
+    },
+    {
+      "slug": "starkits-path",
+      "module": "starlet/path",
+      "load_name": "path",
+      "version": "v0.2.5",
+      "capabilities": [
+        "filesystem",
+        "process"
+      ],
+      "summary": "OS path manipulation (join, base, dir, ext, clean, glob) and cwd helpers.",
+      "function_count": 20,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/path/README.md"
+    },
+    {
+      "slug": "starkits-random",
+      "module": "starlet/random",
+      "load_name": "random",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Pseudo-random numbers, choices, shuffling, and deterministic seeding.",
+      "function_count": 10,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/random/README.md"
+    },
+    {
+      "slug": "starkits-regex",
+      "module": "starlet/regex",
+      "load_name": "regex",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Python-aligned regular expressions on Go RE2 (Match objects, named groups, linear-time ReDoS-safe, try_* twins).",
+      "function_count": 10,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/regex/README.md"
+    },
+    {
+      "slug": "starkits-runtime",
+      "module": "starlet/runtime",
+      "load_name": "runtime",
+      "version": "v0.2.5",
+      "capabilities": [
+        "process"
+      ],
+      "summary": "Host OS/arch metadata and process environment access (requires explicit grant in StarCLI).",
+      "function_count": 5,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/runtime/README.md"
+    },
+    {
+      "slug": "starkits-serial",
+      "module": "starlet/serial",
+      "load_name": "serial",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Lossless deterministic Starlark serialization (JSON + type tags for bytes/set/tuple/bigint/time).",
+      "function_count": 4,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/serial/README.md"
+    },
+    {
+      "slug": "starkits-stats",
+      "module": "starlet/stats",
+      "load_name": "stats",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Descriptive statistics (mean, median, percentile, variance, stdev, correlation).",
+      "function_count": 28,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/stats/README.md"
+    },
+    {
+      "slug": "starkits-string",
+      "module": "starlet/string",
+      "load_name": "string",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Extended string helpers (trim, case conversions, truncate, slug/word utilities).",
+      "function_count": 17,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/lib/string/README.md"
+    },
+    {
+      "slug": "starkits-struct",
+      "module": "starlet/struct",
+      "load_name": "struct",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Upstream immutable comparable records (struct(...) and make_struct).",
+      "function_count": 1,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/README.md"
+    },
+    {
+      "slug": "starkits-time",
+      "module": "starlet/time",
+      "load_name": "time",
+      "version": "v0.2.5",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Upstream Starlark time, duration parsing, formatting, and timezone helpers.",
+      "function_count": 6,
+      "docs_url": "https://github.com/1set/starlet/blob/v0.2.5/README.md"
+    },
+    {
+      "slug": "starkits-cache",
+      "module": "starpkg/cache",
+      "load_name": "cache",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "In-process TTL key/value cache with size limits.",
+      "function_count": 8,
+      "docs_url": "https://github.com/starpkg/cache/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-cmd",
+      "module": "starpkg/cmd",
+      "load_name": "cmd",
+      "version": "v0.1.2",
+      "capabilities": [
+        "process"
+      ],
+      "summary": "Argv-only host command execution (disabled by default; host allowlist + Policy.EnvKeys).",
+      "function_count": 2,
+      "docs_url": "https://github.com/starpkg/cmd/blob/v0.1.2/docs/API.md"
+    },
+    {
+      "slug": "starkits-email",
+      "module": "starpkg/email",
+      "load_name": "email",
+      "version": "v0.1.1",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "summary": "Send transactional email via Resend with host-capped local attachments.",
+      "function_count": 0,
+      "docs_url": "https://github.com/starpkg/email/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-emoji",
+      "module": "starpkg/emoji",
+      "load_name": "emoji",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Emoji and Unicode symbol conversion with input/length guards.",
+      "function_count": 12,
+      "docs_url": "https://github.com/starpkg/emoji/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-gum",
+      "module": "starpkg/gum",
+      "load_name": "gum",
+      "version": "v0.2.1",
+      "capabilities": [
+        "process"
+      ],
+      "summary": "Interactive and headless terminal UI components (Charm v2) with depth/area/editor host controls.",
+      "function_count": 17,
+      "docs_url": "https://github.com/starpkg/gum/blob/v0.2.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-liquid",
+      "module": "starpkg/liquid",
+      "load_name": "liquid",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Shopify Liquid template rendering with render deadlines and isolated per-call bindings.",
+      "function_count": 3,
+      "docs_url": "https://github.com/starpkg/liquid/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-llm",
+      "module": "starpkg/llm",
+      "load_name": "llm",
+      "version": "v0.1.1",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "summary": "OpenAI-compatible chat completions and image generation with HostPolicy credential binding.",
+      "function_count": 3,
+      "docs_url": "https://github.com/starpkg/llm/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-markdown",
+      "module": "starpkg/markdown",
+      "load_name": "markdown",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Goldmark Markdown-to-HTML conversion with input and deadline caps.",
+      "function_count": 3,
+      "docs_url": "https://github.com/starpkg/markdown/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-qrcode",
+      "module": "starpkg/qrcode",
+      "load_name": "qrcode",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "Deterministic QR code generation (ASCII, SVG, BMP) with host output size caps.",
+      "function_count": 7,
+      "docs_url": "https://github.com/starpkg/qrcode/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-sqlite",
+      "module": "starpkg/sqlite",
+      "load_name": "sqlite",
+      "version": "v0.2.2",
+      "capabilities": [
+        "filesystem",
+        "network"
+      ],
+      "summary": "Local SQLite and remote libSQL/Turso client with connection pooling, cancellation, and HostPolicy UDF gating.",
+      "function_count": 27,
+      "docs_url": "https://github.com/starpkg/sqlite/blob/v0.2.2/docs/API.md"
+    },
+    {
+      "slug": "starkits-toml",
+      "module": "starpkg/toml",
+      "load_name": "toml",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "TOML decode/encode with input, depth, and node limits.",
+      "function_count": 2,
+      "docs_url": "https://github.com/starpkg/toml/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-totp",
+      "module": "starpkg/totp",
+      "load_name": "totp",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "RFC 6238 TOTP code generation and verification with host max_skew limits.",
+      "function_count": 3,
+      "docs_url": "https://github.com/starpkg/totp/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-web",
+      "module": "starpkg/web",
+      "load_name": "web",
+      "version": "v0.1.1",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "summary": "Inbound Flask-style HTTP server with host-root static file binding, request caps, and auth/middleware.",
+      "function_count": 32,
+      "docs_url": "https://github.com/starpkg/web/blob/v0.1.1/docs/API.md"
+    },
+    {
+      "slug": "starkits-yaml",
+      "module": "starpkg/yaml",
+      "load_name": "yaml",
+      "version": "v0.1.1",
+      "capabilities": [
+        "pure"
+      ],
+      "summary": "YAML decode/encode preserving exact arbitrary-precision integers, timestamps, and alias/merge caps.",
+      "function_count": 2,
+      "docs_url": "https://github.com/starpkg/yaml/blob/v0.1.1/docs/API.md"
+    }
+  ]
+}
